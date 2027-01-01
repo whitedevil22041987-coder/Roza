@@ -24,7 +24,7 @@
 ## Состав
 
 ```
-firmware_v1.0g/
+firmware/
   pico/    cfg.py util.py store.py disp.py link.py core.py ui.py main.py
   esp32/   config.h link.cpp cert.cpp wifi.cpp portal.cpp limits.cpp rest.cpp esp32_remote.ino
 docs/      КД v1.1 (.docx)
@@ -32,7 +32,7 @@ docs/      КД v1.1 (.docx)
 
 ## Прошивка
 
-- **Pico:** MicroPython (RP2040), скопировать 8 файлов из `firmware_v1.0g/pico/` в корень платы.
+- **Pico:** MicroPython (RP2040), скопировать 8 файлов из `firmware/pico/` в корень платы.
 - **ESP32-S3:** Arduino-ESP32 3.x (ESP-IDF ≥ 5), скетч `esp32_remote.ino` + остальные файлы каталога.
 
 ## Комплектующие (rev.1)
