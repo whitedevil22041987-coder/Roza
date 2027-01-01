@@ -13,6 +13,13 @@ HB        = Pin(cfg.PIN_HB_ESP, Pin.IN)
 SENS_PWR  = [Pin(p, Pin.OUT, value=0) for p in cfg.PIN_SENS_PWR]
 FLOW_PIN  = [Pin(p, Pin.IN, Pin.PULL_UP) for p in cfg.PIN_FLOW]
 VBAT_ADC  = ADC(cfg.PIN_VBAT)
+try:
+    import neopixel
+    RGB = neopixel.NeoPixel(Pin(cfg.PIN_RGB, Pin.OUT), 1)
+    RGB[0] = (0, 0, 0); RGB.write()
+except:
+    RGB = None
+_rgb_cur = None; _rgb_blink_t = 0; _rgb_blink_on = True
 
 now_ms = 0; now_ts = 0
 fault = [set(), set()]; sysf = set()
@@ -141,6 +148,49 @@ def init():
     esp_cool = hb_last + cfg.ESP_COOLDOWN_MS
     _loop_ok_since = time.ticks_ms()
     _apply_power()
+    rgb_update(time.ticks_ms())
+
+def _rgb_want():
+    if (escalate or 'HALT' in sysf or 'LOOP' in sysf
+        or fault[0] or fault[1] or not rtc_ok or not store.ok()
+        or ads_fails >= cfg.ADS_FAIL_MAX or 'SENS_BUS' in sysf
+        or (vbat_t != 0 and not vbat_ok())
+        or tray_blocked(0) or tray_blocked(1)
+        or (cm_state == 0 and drain_state == 0
+            and (tray_ao_wet_confirmed(0) or tray_ao_wet_confirmed(1)))):
+        return cfg.RGB_ERR, True
+    if (not commissioned or not tray_cal_ready() or 'TRAY_CAL' in sysf
+        or ablocked[0] or ablocked[1] or 'EE_INIT' in sysf):
+        return cfg.RGB_WARN, True
+    if not sess_idle():
+        return cfg.RGB_WATER, False
+    if drain_state == 2:
+        return cfg.RGB_DRAIN, True
+    if drain_state:
+        return cfg.RGB_DRAIN, False
+    if moist_state == 1 or cal_state or cm_state or tm_state or aux_state or not remote_enabled:
+        return cfg.RGB_MODE, False
+    return cfg.RGB_OK, False
+
+def rgb_update(ms):
+    global _rgb_cur, _rgb_blink_t, _rgb_blink_on
+    if RGB is None: return
+    col, blink = _rgb_want()
+    if blink:
+        if _rgb_cur is None or _rgb_cur not in (col, (0, 0, 0)):
+            _rgb_blink_t = ms; _rgb_blink_on = True
+        elif time.ticks_diff(ms, _rgb_blink_t) >= cfg.RGB_BLINK_MS:
+            _rgb_blink_t = ms; _rgb_blink_on = not _rgb_blink_on
+        out = col if _rgb_blink_on else (0, 0, 0)
+    else:
+        _rgb_blink_on = True; _rgb_blink_t = ms
+        out = col
+    if out == _rgb_cur: return
+    _rgb_cur = out
+    try:
+        RGB[0] = out; RGB.write()
+    except:
+        pass
 
 def _shift_clock(dt):
     global next_moist_poll, last_sync
@@ -785,6 +835,7 @@ def failsafe():
         if cm_state:  cm_exit("CAL ABORT")
     except: pass
     sysf.discard('MEAS'); sysf.discard('QUEUE'); sysf.discard('DRAIN')
+    rgb_update(now_ms)
     dirty()
 def loop_ok(ms):
     global _loop_bad_since
@@ -1068,6 +1119,7 @@ def task_fast(ms, ts):
     else:                          sysf.discard('QUEUE')
     if drain_state: sysf.add('DRAIN')
     else:           sysf.discard('DRAIN')
+    rgb_update(ms)
 
 def task_1s(ms):
     _upd_hour()
