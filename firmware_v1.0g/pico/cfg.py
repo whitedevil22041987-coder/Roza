@@ -1,4 +1,4 @@
-FW = "1.0g"
+FW = "1.1"
 RELAY_ON, RELAY_OFF = 0, 1
 PIN_OUT_DRAIN = 7
 PIN_OUT_PUMP  = 2

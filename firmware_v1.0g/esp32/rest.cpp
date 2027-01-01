@@ -143,7 +143,7 @@ static esp_err_t h_status(httpd_req_t* r) {
     body += ",\"watering\":\"" + wateringState(fl) + "\"";
     body += ",\"flags_list\":" + flagsList(fl);
     body += ",\"summary\":\"" + buildSummary(statusCache) + "\"";
-    body += ",\"fw\":\"1.0g\"}";
+    body += ",\"fw\":\"1.1\"}";
   } else {
     body  = "{\"stale\":true,\"uart_fault\":" + String(uartFault ? "true" : "false");
     body += ",\"rest\":" + String(restUp ? "true" : "false");
@@ -151,7 +151,7 @@ static esp_err_t h_status(httpd_req_t* r) {
     body += ",\"cert\":" + String(certFault ? "false" : "true");
     body += ",\"link\":\"" + String(uartFault ? "СВЯЗЬ ПОТЕРЯНА" : "СВЯЗЬ OK") + "\"";
     body += ",\"summary\":\"нет данных Pico\"";
-    body += ",\"fw\":\"1.0g\"}";
+    body += ",\"fw\":\"1.1\"}";
   }
   reply(r, 200, "application/json", body);
   return ESP_OK;
