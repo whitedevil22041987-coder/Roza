@@ -23,7 +23,15 @@ def _mk_i2c():
                    freq=cfg.I2C_FREQ, timeout=50000)
     except TypeError:
         return I2C(0, scl=Pin(cfg.PIN_SCL), sda=Pin(cfg.PIN_SDA), freq=cfg.I2C_FREQ)
+def _mk_i2c_ext():
+    try:
+        return I2C(1, scl=Pin(cfg.PIN_SCL_EXT), sda=Pin(cfg.PIN_SDA_EXT),
+                   freq=cfg.I2C_FREQ_EXT, timeout=50000)
+    except TypeError:
+        return I2C(1, scl=Pin(cfg.PIN_SCL_EXT), sda=Pin(cfg.PIN_SDA_EXT),
+                   freq=cfg.I2C_FREQ_EXT)
 i2c = _mk_i2c()
+i2c_ext = _mk_i2c_ext()
 def recover():
     global i2c
     try:
@@ -39,6 +47,18 @@ def recover():
     if _on_recover:
         try: _on_recover()
         except: pass
+def recover_ext():
+    global i2c_ext
+    try:
+        scl = Pin(cfg.PIN_SCL_EXT, Pin.OUT, value=1)
+        Pin(cfg.PIN_SDA_EXT, Pin.IN, Pin.PULL_UP)
+        for _ in range(9):
+            scl.value(0); time.sleep_us(5); scl.value(1); time.sleep_us(5)
+        sd = Pin(cfg.PIN_SDA_EXT, Pin.OUT, value=0); time.sleep_us(5)
+        scl.value(1); time.sleep_us(5); sd.value(1); time.sleep_us(5)
+    except:
+        pass
+    i2c_ext = _mk_i2c_ext()
 def ok(): return ee_ok
 def ee_r(a, n):
     global ee_ok

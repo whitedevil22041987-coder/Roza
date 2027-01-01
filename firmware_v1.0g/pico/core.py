@@ -47,7 +47,7 @@ remote_last_done = [-cfg.REMOTE_MIN_INTERVAL_MS]*2
 aux_state = False; aux_since = 0
 lux = -1; lux_fails = 0; lux_state = 0; lux_t = 0; lux_rec_t = None
 temp_c = None; temp_ts = -cfg.TEMP_REFRESH_MS
-env_present = False; env_addr = cfg.ADDR_ENV; env_cal = None; env_fails = 0
+env_present = False; env_addr = cfg.ADDR_ENV; env_cal = None; env_fails = 0; env_rec_t = None
 rtc_ok = False; last_sync = 0; _hour_f = 0.0; _last_ts = 0
 link_flags = 0; link_ts = 0; link_seen = False
 vbat = 0.0; vbat_t = 0; _vbat_low = False; _vbat_low_cnt = 0
@@ -134,7 +134,7 @@ def init():
     store.faults_seed(fb)
     env_probe(); beat()
     if not env_present:
-        store.recover(); env_probe(); beat()
+        store.recover_ext(); env_probe(); beat()
     plan_enabled = store.ok()
     next_moist_poll = now_ts; last_sync = now_ts
     hb_prev = HB.value(); hb_last = time.ticks_ms(); hb_boot = hb_last
@@ -263,32 +263,32 @@ def lux_step(ms):
     if lux_state == 0:
         if time.ticks_diff(ms, lux_t) < cfg.LUX_PERIOD_MS: return
         try:
-            store.i2c.writeto(cfg.ADDR_LUX, bytes([cfg.BH_CMD]))
+            store.i2c_ext.writeto(cfg.ADDR_LUX, bytes([cfg.BH_CMD]))
             lux_state = 1; lux_t = ms
         except:
             if lux_rec_t is None or time.ticks_diff(ms, lux_rec_t) >= cfg.SENS_RECOVER_MS:
-                store.recover(); lux_rec_t = ms
+                store.recover_ext(); lux_rec_t = ms
             lux_fails += 1; lux = -1; lux_t = ms
     elif time.ticks_diff(ms, lux_t) >= cfg.LUX_WAIT_MS:
         try:
-            d = store.i2c.readfrom(cfg.ADDR_LUX, 2)
+            d = store.i2c_ext.readfrom(cfg.ADDR_LUX, 2)
             lux = ((d[0] << 8) | d[1]) / 1.2; lux_fails = 0
         except:
             if lux_rec_t is None or time.ticks_diff(ms, lux_rec_t) >= cfg.SENS_RECOVER_MS:
-                store.recover(); lux_rec_t = ms
+                store.recover_ext(); lux_rec_t = ms
             lux_fails += 1; lux = -1
         lux_state = 0; lux_t = ms
 def read_lux_sync():
     global lux_fails
     for _ in range(2):
         try:
-            store.i2c.writeto(cfg.ADDR_LUX, bytes([cfg.BH_CMD]))
+            store.i2c_ext.writeto(cfg.ADDR_LUX, bytes([cfg.BH_CMD]))
             time.sleep_ms(cfg.LUX_WAIT_MS); beat()
-            d = store.i2c.readfrom(cfg.ADDR_LUX, 2)
+            d = store.i2c_ext.readfrom(cfg.ADDR_LUX, 2)
             lux_fails = 0
             return ((d[0] << 8) | d[1]) / 1.2
         except:
-            store.recover()
+            store.recover_ext()
     lux_fails += 1
     return -1
 def _s16(b):
@@ -299,24 +299,24 @@ def env_probe():
     env_present = False; env_cal = None
     for addr in (cfg.ADDR_ENV, cfg.ENV_ADDR_ALT):
         try:
-            if store.i2c.readfrom_mem(addr, 0xD0, 1)[0] not in (0x58, 0x60): continue
-            store.i2c.writeto_mem(addr, 0xE0, bytes([0xB6])); time.sleep_ms(10)
-            cal = store.i2c.readfrom_mem(addr, 0x88, 24)
+            if store.i2c_ext.readfrom_mem(addr, 0xD0, 1)[0] not in (0x58, 0x60): continue
+            store.i2c_ext.writeto_mem(addr, 0xE0, bytes([0xB6])); time.sleep_ms(10)
+            cal = store.i2c_ext.readfrom_mem(addr, 0x88, 24)
             if len(cal) != 24: continue
             t1 = int.from_bytes(cal[0:2], 'little')
             t2 = _s16(cal[2:4]); t3 = _s16(cal[4:6])
             if t1 == 0 or t1 == 0xFFFF: continue
-            store.i2c.writeto_mem(addr, 0xF5, bytes([0xA0]))
-            store.i2c.writeto_mem(addr, 0xF4, bytes([0x23]))
+            store.i2c_ext.writeto_mem(addr, 0xF5, bytes([0xA0]))
+            store.i2c_ext.writeto_mem(addr, 0xF4, bytes([0x23]))
             env_addr = addr; env_cal = (t1, t2, t3); env_present = True
             return
         except: continue
 def env_refresh():
-    global temp_c, env_fails, env_present, temp_ts
+    global temp_c, env_fails, env_present, temp_ts, env_rec_t
     temp_ts = now_ms
     if not env_present: return
     try:
-        raw = store.i2c.readfrom_mem(env_addr, 0xFA, 3)
+        raw = store.i2c_ext.readfrom_mem(env_addr, 0xFA, 3)
         a = ((raw[0] << 16) | (raw[1] << 8) | raw[2]) >> 4
         if a == 0x80000: raise ValueError
         t1, t2, t3 = env_cal
@@ -324,6 +324,8 @@ def env_refresh():
         v2 = ((a/131072.0 - t1/8192.0) ** 2) * t3
         temp_c = round((v1 + v2)/5120.0, 1); env_fails = 0
     except:
+        if env_rec_t is None or time.ticks_diff(now_ms, env_rec_t) >= cfg.SENS_RECOVER_MS:
+            store.recover_ext(); env_rec_t = now_ms
         env_fails += 1
         if env_fails >= 3: env_present = False; temp_c = None
 
