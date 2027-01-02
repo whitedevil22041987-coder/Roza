@@ -1,0 +1,1291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2360 1620" width="2360" height="1620">
+<rect x="0.0" y="0.0" width="2360.0" height="1620.0" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<rect x="16.0" y="16.0" width="2328.0" height="1588.0" rx="2" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+<rect x="22.0" y="22.0" width="2316.0" height="1576.0" rx="0" fill="none" stroke="#1E293B" stroke-width="0.9"/>
+<text x="38.0" y="46.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12.4" fill="#1E293B" text-anchor="start" font-weight="bold">КОМБИНИРОВАННАЯ СХЕМА ЭЛЕКТРИЧЕСКИХ СОЕДИНЕНИЙ (Э3/Э4) — Система автоматического полива "Roza" (2 канала, RP2040 + ESP32-S3)</text>
+<text x="2322.0" y="46.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.8" fill="#475569" text-anchor="end" font-weight="bold">Прошивка v. 1.1 · КД "Система "Roza" изм.1 от 01.01.2027</text>
+<line x1="28.0" y1="56.0" x2="2332.0" y2="56.0" stroke="#1E293B" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="36.0" y="76.0" width="614.0" height="336.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="44.0" y="66.0" width="382.0" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="52.0" y="80.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">1. ПИТАНИЕ (АКБ 3S, G3/G4 LM2596S) И КОНТРОЛЬ VBAT</text>
+<rect x="48.0" y="102.0" width="144.0" height="72.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 53.0 102.0 L 187.0 102.0 Q 192.0 102.0 192.0 107.0 L 192.0 123.0 L 48.0 123.0 L 48.0 107.0 Q 48.0 102.0 53.0 102.0 Z" fill="#E2E8F0"/>
+<line x1="48.0" y1="123.0" x2="192.0" y2="123.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="55.0" y="116.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">G1 — ЗУ 12.6 В / 1 А</text>
+<text x="55.0" y="136.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Постоянное питание</text>
+<rect x="222.0" y="102.0" width="182.0" height="72.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 227.0 102.0 L 399.0 102.0 Q 404.0 102.0 404.0 107.0 L 404.0 123.0 L 222.0 123.0 L 222.0 107.0 Q 222.0 102.0 227.0 102.0 Z" fill="#E2E8F0"/>
+<line x1="222.0" y1="123.0" x2="404.0" y2="123.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="229.0" y="116.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">G2 — BMS 3S 20A + 18650</text>
+<text x="229.0" y="136.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">3S Li-ion (9.0…12.6 В)</text>
+<polyline points="192.0,142.0 206.0,142.0 206.0,122.0 222.0,122.0" fill="none" stroke="#C62828" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="192.0,160.0 206.0,160.0 206.0,152.0 222.0,152.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="227.0" y="125.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#C62828" text-anchor="start">CH+</text>
+<text x="227.0" y="155.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="start">CH−</text>
+<polyline points="404.0,125.0 442.0,125.0" fill="none" stroke="#C62828" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="404.0,157.0 424.0,157.0 424.0,233.0" fill="none" stroke="#1E3A8A" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="414.0,157.0 414.0,182.0" fill="none" stroke="#1E3A8A" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="414.0" cy="157.0" r="3.1" fill="#1E3A8A"/>
+<line x1="414.0" y1="182.0" x2="414.0" y2="189.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="405.5" y1="189.5" x2="422.5" y2="189.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="409.0" y1="193.0" x2="419.0" y2="193.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="412.2" y1="196.5" x2="415.8" y2="196.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="414.0" y="205.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#1E3A8A" text-anchor="middle" font-weight="bold">GND</text>
+<polyline points="442.0,125.0 442.0,286.0 382.0,286.0 382.0,314.0 362.0,314.0" fill="none" stroke="#C62828" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="442.0" cy="125.0" r="3.1" fill="#C62828"/>
+<circle cx="442.0" cy="214.0" r="3.1" fill="#C62828"/>
+<rect x="456.0" y="94.0" width="128.0" height="72.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 461.0 94.0 L 579.0 94.0 Q 584.0 94.0 584.0 99.0 L 584.0 115.0 L 456.0 115.0 L 456.0 99.0 Q 456.0 94.0 461.0 94.0 Z" fill="#E2E8F0"/>
+<line x1="456.0" y1="115.0" x2="584.0" y2="115.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="463.0" y="108.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">G3 — LM2596S 12→5В</text>
+<text x="462.0" y="158.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">2А ном. / 3А макс.</text>
+<polyline points="442.0,125.0 456.0,125.0" fill="none" stroke="#C62828" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="424.0,144.0 456.0,144.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="424.0" cy="144.0" r="3.1" fill="#1E3A8A"/>
+<text x="462.0" y="128.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#C62828" text-anchor="start">IN+</text>
+<text x="462.0" y="146.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="start">GND</text>
+<text x="579.0" y="132.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#E65100" text-anchor="end">+5В</text>
+<line x1="584.0" y1="129.0" x2="588.0" y2="129.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="588.0" y="121.8" width="24.6" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="600.3" y="131.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#E65100" text-anchor="middle" font-weight="bold">+5V</text>
+<rect x="456.0" y="184.0" width="128.0" height="72.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 461.0 184.0 L 579.0 184.0 Q 584.0 184.0 584.0 189.0 L 584.0 205.0 L 456.0 205.0 L 456.0 189.0 Q 456.0 184.0 461.0 184.0 Z" fill="#E2E8F0"/>
+<line x1="456.0" y1="205.0" x2="584.0" y2="205.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="463.0" y="198.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">G4 — LM2596S 12→3.3В</text>
+<text x="462.0" y="248.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">2А ном. / 3А макс.</text>
+<polyline points="442.0,214.0 456.0,214.0" fill="none" stroke="#C62828" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="424.0,233.0 456.0,233.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="424.0" cy="233.0" r="3.1" fill="#1E3A8A"/>
+<text x="462.0" y="217.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#C62828" text-anchor="start">IN+</text>
+<text x="462.0" y="235.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="start">GND</text>
+<text x="579.0" y="221.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#AD1457" text-anchor="end">3.3В</text>
+<line x1="584.0" y1="218.0" x2="588.0" y2="218.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="588.0" y="210.8" width="28.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="602.5" y="220.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<rect x="48.0" y="208.0" width="348.0" height="192.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="58.0" y="226.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.6" fill="#0F172A" text-anchor="start" font-weight="bold">Контроль напряжения АКБ (VBAT_SENSE → GP29 / ADC3)</text>
+<text x="58.0" y="240.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#475569" text-anchor="start">V_низк &lt; 10.5 В (3 замера), восст. ≥ 10.7 В (K = 4.0303)</text>
+<line x1="303.0" y1="314.0" x2="318.0" y2="314.0" stroke="#C62828" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="318.0" y="309.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#C62828" stroke-width="1.5"/>
+<line x1="346.0" y1="314.0" x2="361.0" y2="314.0" stroke="#C62828" stroke-width="1.5" stroke-linecap="round"/>
+<text x="332.0" y="307.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R16 100 кОм</text>
+<polyline points="362.0,314.0 361.0,314.0" fill="none" stroke="#C62828" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="303.0,314.0 252.0,314.0" fill="none" stroke="#0277BD" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="252.0" cy="314.0" r="3.1" fill="#0277BD"/>
+<line x1="252.0" y1="330.0" x2="252.0" y2="339.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="247.5" y="339.0" width="9.0" height="26.0" rx="0" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.5"/>
+<line x1="252.0" y1="365.0" x2="252.0" y2="374.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<text x="244.0" y="350.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="end" font-weight="bold">R17</text>
+<text x="244.0" y="360.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="end">33 кОм</text>
+<polyline points="252.0,314.0 252.0,330.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="252.0" y1="374.0" x2="252.0" y2="381.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="243.5" y1="381.5" x2="260.5" y2="381.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="247.0" y1="385.0" x2="257.0" y2="385.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="250.2" y1="388.5" x2="253.8" y2="388.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="252.0,314.0 324.0,314.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="324.0" y1="338.2" x2="324.0" y2="349.2" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="324.0" y1="354.8" x2="324.0" y2="365.8" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="315.0" y1="349.2" x2="333.0" y2="349.2" stroke="#0277BD" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="315.0" y1="354.8" x2="333.0" y2="354.8" stroke="#0277BD" stroke-width="2.0" stroke-linecap="round"/>
+<text x="336.5" y="350.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">C2</text>
+<text x="336.5" y="360.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="start">150 нФ</text>
+<polyline points="324.0,314.0 324.0,338.2" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="324.0" y1="365.8" x2="324.0" y2="373.2" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="315.5" y1="373.2" x2="332.5" y2="373.2" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="319.0" y1="376.8" x2="329.0" y2="376.8" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="322.2" y1="380.2" x2="325.8" y2="380.2" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="252.0,314.0 178.0,314.0" fill="none" stroke="#0277BD" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="173.0" y1="314.0" x2="178.0" y2="314.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="92.0" y="306.8" width="81.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="132.5" y="316.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#0277BD" text-anchor="middle" font-weight="bold">VBAT_SENSE→GP29</text>
+<rect x="424.0" y="282.0" width="214.0" height="118.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="432.0" y="298.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start" font-weight="bold">Потребители по шинам:</text>
+<text x="432.0" y="314.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#C62828" text-anchor="start">+12В: M1 (насос 3.6 Вт)</text>
+<text x="432.0" y="329.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#E65100" text-anchor="start">+5В (G3): K1 JD-VCC, M2,</text>
+<text x="432.0" y="341.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#E65100" text-anchor="start">A2 (через K1.5 NC), V0/V1</text>
+<text x="432.0" y="357.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#AD1457" text-anchor="start">+3.3В (G4): A1, K1 VCC,</text>
+<text x="432.0" y="369.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#AD1457" text-anchor="start">U1–U6, B1–B4, H1, R1–R6,</text>
+<text x="432.0" y="381.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#AD1457" text-anchor="start">R11, R18–R19</text>
+<rect x="666.0" y="76.0" width="354.0" height="336.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="674.0" y="66.0" width="230.8" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="682.0" y="80.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">2. СУПЕРВИЗОР (СТОРОЖ) RP2040</text>
+<polyline points="706.0,118.0 932.0,118.0" fill="none" stroke="#AD1457" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="932.0" y1="118.0" x2="937.0" y2="118.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="937.0" y="110.8" width="29.5" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="951.7" y="120.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<circle cx="706.0" cy="118.0" r="3.1" fill="#AD1457"/>
+<polyline points="706.0,118.0 706.0,148.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="706.0" y1="160.2" x2="706.0" y2="171.2" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="706.0" y1="176.8" x2="706.0" y2="187.8" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="697.0" y1="171.2" x2="715.0" y2="171.2" stroke="#AD1457" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="697.0" y1="176.8" x2="715.0" y2="176.8" stroke="#AD1457" stroke-width="2.0" stroke-linecap="round"/>
+<text x="718.5" y="172.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">C1</text>
+<text x="718.5" y="182.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="start">150 нФ</text>
+<polyline points="706.0,148.0 706.0,160.2" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="706.0,187.8 706.0,210.0" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="706.0" y1="210.0" x2="706.0" y2="217.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="697.5" y1="217.5" x2="714.5" y2="217.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="701.0" y1="221.0" x2="711.0" y2="221.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="704.2" y1="224.5" x2="707.8" y2="224.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="766.0" y="170.0" width="144.0" height="142.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 771.0 170.0 L 905.0 170.0 Q 910.0 170.0 910.0 175.0 L 910.0 191.0 L 766.0 191.0 L 766.0 175.0 Q 766.0 170.0 771.0 170.0 Z" fill="#E2E8F0"/>
+<line x1="766.0" y1="191.0" x2="910.0" y2="191.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="773.0" y="184.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">U1 — TPS3828-33DBVR</text>
+<text x="773.0" y="204.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Сброс t ≈ 0.9 с</text>
+<polyline points="838.0,118.0 838.0,170.0" fill="none" stroke="#AD1457" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="838.0" cy="118.0" r="3.1" fill="#AD1457"/>
+<text x="844.0" y="163.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#AD1457" text-anchor="start">5 VDD</text>
+<polyline points="838.0,312.0 838.0,326.0" fill="none" stroke="#1E3A8A" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="844.0" y="307.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="start">2 GND</text>
+<line x1="838.0" y1="326.0" x2="838.0" y2="333.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="829.5" y1="333.5" x2="846.5" y2="333.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="833.0" y1="337.0" x2="843.0" y2="337.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="836.2" y1="340.5" x2="839.8" y2="340.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="838.0" y="349.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#1E3A8A" text-anchor="middle" font-weight="bold">GND</text>
+<polyline points="748.0,228.0 766.0,228.0" fill="none" stroke="#00695C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="771.0" y="231.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="start">4 WDI</text>
+<line x1="743.0" y1="228.0" x2="748.0" y2="228.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="699.0" y="220.8" width="44.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="721.0" y="230.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">WDI←GP6</text>
+<polyline points="750.0,268.0 766.0,268.0" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="771.0" y="271.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#475569" text-anchor="start">3 MR̄ (NC)</text>
+<path d="M 742 264 L 750 272 M 742 272 L 750 264" stroke="#475569" stroke-width="1.5"/>
+<polyline points="910.0,234.0 932.0,234.0 944.0,234.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="904.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="end">1 RESET̄</text>
+<line x1="932.0" y1="149.0" x2="932.0" y2="161.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="927.5" y="161.0" width="9.0" height="26.0" rx="0" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.5"/>
+<line x1="932.0" y1="187.0" x2="932.0" y2="199.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<text x="940.0" y="172.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">R11</text>
+<text x="940.0" y="182.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="start">10к</text>
+<polyline points="932.0,118.0 932.0,149.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="932.0" cy="118.0" r="3.1" fill="#AD1457"/>
+<polyline points="932.0,199.0 932.0,234.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="932.0" cy="234.0" r="3.1" fill="#00695C"/>
+<line x1="944.0" y1="234.0" x2="949.0" y2="234.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="949.0" y="226.8" width="39.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="968.6" y="236.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">RUN→A1</text>
+<text x="678.0" y="376.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">• WDI (GP6) напрямую; R 1 кОм к GND НЕ ставится.</text>
+<text x="678.0" y="391.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">• Ранний старт Timer(0) 200 мс до импортов (main.py).</text>
+<rect x="1036.0" y="76.0" width="588.0" height="336.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="1044.0" y="66.0" width="418.0" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="1052.0" y="80.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">3. УДАЛЁННЫЙ КОНТРОЛЛЕР ESP32-S3 (A2), UART И СТОРОЖ HB</text>
+<rect x="1202.0" y="126.0" width="212.0" height="216.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 1207.0 126.0 L 1409.0 126.0 Q 1414.0 126.0 1414.0 131.0 L 1414.0 147.0 L 1202.0 147.0 L 1202.0 131.0 Q 1202.0 126.0 1207.0 126.0 Z" fill="#E2E8F0"/>
+<line x1="1202.0" y1="147.0" x2="1414.0" y2="147.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="1209.0" y="140.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">A2 — ESP32-S3 SuperMini</text>
+<text x="1209.0" y="160.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">HTTPS REST / Portal / NVS</text>
+<polyline points="1194.0,102.0 1446.0,102.0 1446.0,128.0" fill="none" stroke="#E65100" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1308.0,102.0 1308.0,126.0" fill="none" stroke="#E65100" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1308.0" cy="102.0" r="3.1" fill="#E65100"/>
+<text x="1314.0" y="120.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#E65100" text-anchor="start">5V</text>
+<line x1="1189.0" y1="102.0" x2="1194.0" y2="102.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1081.7" y="94.8" width="107.3" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1135.4" y="104.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#E65100" text-anchor="middle" font-weight="bold">+5V_ESP (от K1.5 NC)</text>
+<line x1="1446.0" y1="141.0" x2="1446.0" y2="153.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1441.5" y="153.0" width="9.0" height="26.0" rx="0" fill="#FFFFFF" stroke="#E65100" stroke-width="1.5"/>
+<line x1="1446.0" y1="179.0" x2="1446.0" y2="191.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1454.0" y="164.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">R15</text>
+<text x="1454.0" y="174.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="start">1 кОм</text>
+<polyline points="1446.0,128.0 1446.0,141.0" fill="none" stroke="#E65100" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1446.0" y1="191.0" x2="1446.0" y2="198.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1437.5" y1="198.5" x2="1454.5" y2="198.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1441.0" y1="202.0" x2="1451.0" y2="202.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1444.2" y1="205.5" x2="1447.8" y2="205.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1446.0" y="214.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#1E3A8A" text-anchor="middle" font-weight="bold">разряд</text>
+<polyline points="1138.0,194.0 1202.0,194.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1208.0" y="197.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="start">GPIO18 (RX)</text>
+<line x1="1096.0" y1="194.0" x2="1110.0" y2="194.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1110.0" y="189.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#00695C" stroke-width="1.5"/>
+<line x1="1138.0" y1="194.0" x2="1152.0" y2="194.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1124.0" y="187.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R12 4.7 кОм</text>
+<line x1="1091.0" y1="194.0" x2="1096.0" y2="194.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1047.0" y="186.8" width="44.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1069.0" y="196.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">TX GP20</text>
+<polyline points="1138.0,242.0 1202.0,242.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1208.0" y="245.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="start">GPIO17 (TX)</text>
+<line x1="1096.0" y1="242.0" x2="1110.0" y2="242.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1110.0" y="237.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#00695C" stroke-width="1.5"/>
+<line x1="1138.0" y1="242.0" x2="1152.0" y2="242.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1124.0" y="235.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R13 4.7 кОм</text>
+<line x1="1091.0" y1="242.0" x2="1096.0" y2="242.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1047.0" y="234.8" width="44.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1069.0" y="244.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">RX GP21</text>
+<polyline points="1128.0,294.0 1202.0,294.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1208.0" y="297.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="start">GPIO10 (HB)</text>
+<circle cx="1128.0" cy="294.0" r="3.1" fill="#00695C"/>
+<line x1="1123.0" y1="294.0" x2="1128.0" y2="294.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1079.0" y="286.8" width="44.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1101.0" y="296.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">HB→GP16</text>
+<polyline points="1128.0,294.0 1128.0,308.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1128.0" y1="320.0" x2="1128.0" y2="331.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1123.5" y="331.0" width="9.0" height="26.0" rx="0" fill="#FFFFFF" stroke="#00695C" stroke-width="1.5"/>
+<line x1="1128.0" y1="357.0" x2="1128.0" y2="368.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1136.0" y="342.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">R14</text>
+<text x="1136.0" y="352.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="start">10 кОм</text>
+<polyline points="1128.0,308.0 1128.0,320.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1128.0" y1="368.0" x2="1128.0" y2="375.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1119.5" y1="375.5" x2="1136.5" y2="375.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1123.0" y1="379.0" x2="1133.0" y2="379.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1126.2" y1="382.5" x2="1129.8" y2="382.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="1308.0,342.0 1308.0,356.0" fill="none" stroke="#1E3A8A" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1314.0" y="336.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#1E3A8A" text-anchor="start">GND</text>
+<line x1="1308.0" y1="356.0" x2="1308.0" y2="363.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1299.5" y1="363.5" x2="1316.5" y2="363.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1303.0" y1="367.0" x2="1313.0" y2="367.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1306.2" y1="370.5" x2="1309.8" y2="370.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1308.0" y="379.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#1E3A8A" text-anchor="middle" font-weight="bold">GND</text>
+<polyline points="1414.0,250.0 1456.0,250.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="253.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GPIO0 (BOOT)</text>
+<circle cx="1458" cy="250" r="2.4" fill="#FFFFFF" stroke="#00695C" stroke-width="1.4"/>
+<circle cx="1498" cy="250" r="2.4" fill="#FFFFFF" stroke="#00695C" stroke-width="1.4"/>
+<line x1="1462.0" y1="248.0" x2="1494.0" y2="238.0" stroke="#00695C" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1478.0" y1="243.0" x2="1478.0" y2="233.0" stroke="#00695C" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1471.0" y1="233.0" x2="1485.0" y2="233.0" stroke="#00695C" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1478.0" y="224.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#0F172A" text-anchor="middle" font-weight="bold">SW1 BOOT</text>
+<polyline points="1500.0,250.0 1526.0,250.0 1526.0,272.0" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1526.0" y1="272.0" x2="1526.0" y2="279.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1517.5" y1="279.5" x2="1534.5" y2="279.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1521.0" y1="283.0" x2="1531.0" y2="283.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1524.2" y1="286.5" x2="1527.8" y2="286.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="1414.0,302.0 1440.0,302.0 1440.0,316.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="305.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="end">GND</text>
+<line x1="1440.0" y1="316.0" x2="1440.0" y2="323.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1431.5" y1="323.5" x2="1448.5" y2="323.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1435.0" y1="327.0" x2="1445.0" y2="327.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1438.2" y1="330.5" x2="1441.8" y2="330.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1414.0" y="366.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#0F172A" text-anchor="start" font-weight="bold">UART1: 115200 8N1</text>
+<text x="1414.0" y="380.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#475569" text-anchor="start">R12–R13: антиподпитка UART</text>
+<text x="1414.0" y="393.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#475569" text-anchor="start">R15: разряд шины +5В ESP</text>
+<rect x="1640.0" y="76.0" width="684.0" height="336.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="1648.0" y="66.0" width="425.2" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="1656.0" y="80.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">4. ВЫНОСНАЯ ШИНА I2C1 (GP26/GP27, 100 кГц, ШЛЕЙФ ДО 2 М)</text>
+<rect x="1654.0" y="102.0" width="198.0" height="252.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="1664.0" y="119.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">У корпуса (внутри)</text>
+<polyline points="1726.0,138.0 1798.0,138.0" fill="none" stroke="#AD1457" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1726.0" cy="138.0" r="3.1" fill="#AD1457"/>
+<circle cx="1798.0" cy="138.0" r="3.1" fill="#AD1457"/>
+<line x1="1798.0" y1="138.0" x2="1802.0" y2="138.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1802.0" y="130.8" width="28.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="1816.5" y="140.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<line x1="1726.0" y1="160.0" x2="1726.0" y2="171.0" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1721.5" y="171.0" width="9.0" height="26.0" rx="0" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="1.5"/>
+<line x1="1726.0" y1="197.0" x2="1726.0" y2="208.0" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1718.0" y="182.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="end" font-weight="bold">R18</text>
+<text x="1718.0" y="192.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="end">4.7к</text>
+<line x1="1798.0" y1="160.0" x2="1798.0" y2="171.0" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1793.5" y="171.0" width="9.0" height="26.0" rx="0" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="1.5"/>
+<line x1="1798.0" y1="197.0" x2="1798.0" y2="208.0" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1806.0" y="182.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">R19</text>
+<text x="1806.0" y="192.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="start">4.7к</text>
+<polyline points="1726.0,138.0 1726.0,160.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1798.0,138.0 1798.0,160.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1726.0,208.0 1726.0,276.0 1868.0,276.0" fill="none" stroke="#6A1B9A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1717.0" y1="276.0" x2="1720.0" y2="276.0" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1670.1" y="268.8" width="46.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="1.1"/>
+<text x="1693.6" y="278.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#6A1B9A" text-anchor="middle" font-weight="bold">GP26 SDA</text>
+<circle cx="1726.0" cy="276.0" r="3.1" fill="#6A1B9A"/>
+<polyline points="1798.0,208.0 1798.0,298.0 1868.0,298.0" fill="none" stroke="#6A1B9A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1726.0,276.0 1726.0,298.0 1798.0,298.0" fill="none" stroke="#6A1B9A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1717.0" y1="298.0" x2="1720.0" y2="298.0" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1670.1" y="290.8" width="46.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="1.1"/>
+<text x="1693.6" y="300.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#6A1B9A" text-anchor="middle" font-weight="bold">GP27 SCL</text>
+<circle cx="1798.0" cy="298.0" r="3.1" fill="#6A1B9A"/>
+<line x1="1811.0" y1="320.0" x2="1814.0" y2="320.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1782.1" y="312.8" width="28.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="1796.5" y="322.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<polyline points="1814.0,320.0 1868.0,320.0" fill="none" stroke="#AD1457" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1811.0" y1="340.0" x2="1814.0" y2="340.0" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1786.8" y="332.8" width="24.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.1"/>
+<text x="1798.9" y="342.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#1E3A8A" text-anchor="middle" font-weight="bold">GND</text>
+<polyline points="1814.0,340.0 1868.0,340.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1868.0" y="102.0" width="444.0" height="252.0" rx="5" fill="#F3E8FF" stroke="#6A1B9A" stroke-width="1.6" stroke-dasharray="8,4"/>
+<text x="1880.0" y="119.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#6A1B9A" text-anchor="start" font-weight="bold">Выносной корпус (шлейф до 2 м: кр. +3.3В, чёрн. GND, жёлт. SDA, бел. SCL)</text>
+<polyline points="1868.0,276.0 2244.0,276.0" fill="none" stroke="#6A1B9A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3"/>
+<polyline points="1868.0,298.0 2244.0,298.0" fill="none" stroke="#6A1B9A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3"/>
+<polyline points="1868.0,320.0 2244.0,320.0" fill="none" stroke="#AD1457" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3"/>
+<polyline points="1868.0,340.0 2244.0,340.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3"/>
+<rect x="1886.0" y="134.0" width="174.0" height="110.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 1891.0 134.0 L 2055.0 134.0 Q 2060.0 134.0 2060.0 139.0 L 2060.0 155.0 L 1886.0 155.0 L 1886.0 139.0 Q 1886.0 134.0 1891.0 134.0 Z" fill="#E2E8F0"/>
+<line x1="1886.0" y1="155.0" x2="2060.0" y2="155.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="1893.0" y="148.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">U4 — BH1750FVI (0x23)</text>
+<text x="1893.0" y="168.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Освещённость (ADDR: NC)</text>
+<polyline points="1914.0,244.0 1914.0,320.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1914.0" cy="320.0" r="3.1" fill="#AD1457"/>
+<text x="1914.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#AD1457" text-anchor="middle">VCC</text>
+<polyline points="1954.0,244.0 1954.0,340.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1954.0" cy="340.0" r="3.1" fill="#1E3A8A"/>
+<text x="1954.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#1E3A8A" text-anchor="middle">GND</text>
+<polyline points="1994.0,244.0 1994.0,276.0" fill="none" stroke="#6A1B9A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1994.0" cy="276.0" r="3.1" fill="#6A1B9A"/>
+<text x="1994.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#6A1B9A" text-anchor="middle">SDA</text>
+<polyline points="2034.0,244.0 2034.0,298.0" fill="none" stroke="#6A1B9A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2034.0" cy="298.0" r="3.1" fill="#6A1B9A"/>
+<text x="2034.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#6A1B9A" text-anchor="middle">SCL</text>
+<rect x="2096.0" y="134.0" width="200.0" height="110.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 2101.0 134.0 L 2291.0 134.0 Q 2296.0 134.0 2296.0 139.0 L 2296.0 155.0 L 2096.0 155.0 L 2096.0 139.0 Q 2096.0 134.0 2101.0 134.0 Z" fill="#E2E8F0"/>
+<line x1="2096.0" y1="155.0" x2="2296.0" y2="155.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="2103.0" y="148.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">U5 — BMP280 (0x76)</text>
+<text x="2103.0" y="168.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Давление/темп. (CSB→VCC, SDO→GND)</text>
+<polyline points="2124.0,244.0 2124.0,320.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2124.0" cy="320.0" r="3.1" fill="#AD1457"/>
+<text x="2124.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#AD1457" text-anchor="middle">VCC</text>
+<polyline points="2164.0,244.0 2164.0,340.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2164.0" cy="340.0" r="3.1" fill="#1E3A8A"/>
+<text x="2164.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#1E3A8A" text-anchor="middle">GND</text>
+<polyline points="2204.0,244.0 2204.0,276.0" fill="none" stroke="#6A1B9A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2204.0" cy="276.0" r="3.1" fill="#6A1B9A"/>
+<text x="2204.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#6A1B9A" text-anchor="middle">SDA</text>
+<polyline points="2244.0,244.0 2244.0,298.0" fill="none" stroke="#6A1B9A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2244.0" cy="298.0" r="3.1" fill="#6A1B9A"/>
+<text x="2244.0" y="237.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#6A1B9A" text-anchor="middle">SCL</text>
+<text x="1652.0" y="376.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.1" fill="#0F172A" text-anchor="start">Итог с модульными подтяжками (SDA=5к, SCL=10к): SDA ≈ 2.42 кОм, SCL ≈ 3.20 кОм (t_r ≤ 488 нс при 180 пФ).</text>
+<text x="1652.0" y="391.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.1" fill="#475569" text-anchor="start">Без доп. C у датчиков, без PTC и экрана — принято по КД §12.2 (R11–R14). Адреса: BH1750=0x23, BMP280=0x76.</text>
+<rect x="36.0" y="432.0" width="614.0" height="420.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="44.0" y="422.0" width="389.2" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="52.0" y="436.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">5. ВНУТРЕННЯЯ ШИНА I2C0 (GP8/GP9, 400 кГц, ≤ 10 см)</text>
+<polyline points="64.0,462.0 64.0,796.0" fill="none" stroke="#2E7D32" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="86.0,486.0 86.0,796.0" fill="none" stroke="#2E7D32" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108.0,510.0 108.0,796.0" fill="none" stroke="#AD1457" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="130.0,534.0 130.0,796.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="64.0" y1="462.0" x2="69.0" y2="462.0" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="69.0" y="454.8" width="78.1" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.1"/>
+<text x="108.0" y="464.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#2E7D32" text-anchor="middle" font-weight="bold">I2C0_SDA (GP8)</text>
+<line x1="86.0" y1="486.0" x2="91.0" y2="486.0" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="91.0" y="478.8" width="78.1" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.1"/>
+<text x="130.0" y="488.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#2E7D32" text-anchor="middle" font-weight="bold">I2C0_SCL (GP9)</text>
+<line x1="108.0" y1="510.0" x2="113.0" y2="510.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="113.0" y="502.8" width="29.5" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="127.7" y="512.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<line x1="130.0" y1="534.0" x2="135.0" y2="534.0" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="135.0" y="526.8" width="24.6" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.1"/>
+<text x="147.3" y="536.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="middle" font-weight="bold">GND</text>
+<rect x="224.0" y="476.0" width="194.0" height="122.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 229.0 476.0 L 413.0 476.0 Q 418.0 476.0 418.0 481.0 L 418.0 497.0 L 224.0 497.0 L 224.0 481.0 Q 224.0 476.0 229.0 476.0 Z" fill="#E2E8F0"/>
+<line x1="224.0" y1="497.0" x2="418.0" y2="497.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="231.0" y="490.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">U2/U3 — DS3231 + 24C32</text>
+<text x="231.0" y="510.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">RTC 0x68 / EEPROM 0x57</text>
+<polyline points="64.0,520.0 224.0,520.0" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="520.0" r="3.1" fill="#2E7D32"/>
+<text x="229.0" y="517.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#2E7D32" text-anchor="start">SDA</text>
+<polyline points="86.0,542.0 224.0,542.0" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86.0" cy="542.0" r="3.1" fill="#2E7D32"/>
+<text x="229.0" y="539.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#2E7D32" text-anchor="start">SCL</text>
+<polyline points="108.0,564.0 224.0,564.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="108.0" cy="564.0" r="3.1" fill="#AD1457"/>
+<text x="229.0" y="561.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#AD1457" text-anchor="start">VCC</text>
+<polyline points="130.0,586.0 224.0,586.0" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="130.0" cy="586.0" r="3.1" fill="#1E3A8A"/>
+<text x="229.0" y="583.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#1E3A8A" text-anchor="start">GND</text>
+<text x="274.0" y="554.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">Штатные подтяжки</text>
+<text x="274.0" y="568.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">на модуле DS3231</text>
+<text x="274.0" y="584.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">Батарейка CR2032</text>
+<rect x="224.0" y="614.0" width="222.0" height="214.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 229.0 614.0 L 441.0 614.0 Q 446.0 614.0 446.0 619.0 L 446.0 635.0 L 224.0 635.0 L 224.0 619.0 Q 224.0 614.0 229.0 614.0 Z" fill="#E2E8F0"/>
+<line x1="224.0" y1="635.0" x2="446.0" y2="635.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="231.0" y="628.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">U6 — ADS1115 (0x48)</text>
+<text x="231.0" y="648.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">16-бит АЦП, 4 канала</text>
+<polyline points="64.0,662.0 224.0,662.0" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="662.0" r="3.1" fill="#2E7D32"/>
+<text x="229.0" y="659.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#2E7D32" text-anchor="start">SDA</text>
+<polyline points="86.0,686.0 224.0,686.0" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86.0" cy="686.0" r="3.1" fill="#2E7D32"/>
+<text x="229.0" y="683.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#2E7D32" text-anchor="start">SCL</text>
+<polyline points="108.0,710.0 224.0,710.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="108.0" cy="710.0" r="3.1" fill="#AD1457"/>
+<text x="229.0" y="707.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#AD1457" text-anchor="start">VDD</text>
+<polyline points="130.0,734.0 224.0,734.0" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="130.0" cy="734.0" r="3.1" fill="#1E3A8A"/>
+<text x="229.0" y="731.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#1E3A8A" text-anchor="start">GND</text>
+<polyline points="446.0,664.0 462.0,664.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="440.0" y="667.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#0277BD" text-anchor="end">A0 (почва 0)</text>
+<line x1="462.0" y1="664.0" x2="467.0" y2="664.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="467.0" y="656.8" width="34.3" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="484.2" y="666.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="middle" font-weight="bold">AO_B1</text>
+<polyline points="446.0,706.0 462.0,706.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="440.0" y="709.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#0277BD" text-anchor="end">A1 (почва 1)</text>
+<line x1="462.0" y1="706.0" x2="467.0" y2="706.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="467.0" y="698.8" width="34.3" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="484.2" y="708.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="middle" font-weight="bold">AO_B2</text>
+<polyline points="446.0,748.0 462.0,748.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="440.0" y="751.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#0277BD" text-anchor="end">A2 (поддон 0)</text>
+<line x1="462.0" y1="748.0" x2="467.0" y2="748.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="467.0" y="740.8" width="34.3" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="484.2" y="750.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="middle" font-weight="bold">AO_B3</text>
+<polyline points="446.0,790.0 462.0,790.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="440.0" y="793.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#0277BD" text-anchor="end">A3 (поддон 1)</text>
+<line x1="462.0" y1="790.0" x2="467.0" y2="790.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="467.0" y="782.8" width="34.3" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="484.2" y="792.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="middle" font-weight="bold">AO_B4</text>
+<rect x="436.0" y="476.0" width="200.0" height="122.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="446.0" y="494.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start" font-weight="bold">Примечание I2C0:</text>
+<text x="446.0" y="512.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.1" fill="#2E7D32" text-anchor="start" font-weight="bold">Критичная внутр. шина:</text>
+<text x="446.0" y="528.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">DS3231, 24C32, ADS1115</text>
+<text x="446.0" y="543.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">внутри корпуса (≤ 10 см).</text>
+<text x="446.0" y="564.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#6A1B9A" text-anchor="start">Вынос BH1750/BMP280</text>
+<text x="446.0" y="579.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">разведён на I2C1 (Зона 4).</text>
+<text x="464.0" y="820.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#475569" text-anchor="start">Диапазон AO: 0…3300 мВ (медиана 3 отсч.)</text>
+<rect x="666.0" y="432.0" width="958.0" height="420.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="674.0" y="422.0" width="482.8" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="682.0" y="436.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">6. ЦЕНТРАЛЬНЫЙ КОНТРОЛЛЕР A1 (Tenstar Robot RP2040, 16 МБ Flash)</text>
+<rect x="856.0" y="488.0" width="558.0" height="308.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 861.0 488.0 L 1409.0 488.0 Q 1414.0 488.0 1414.0 493.0 L 1414.0 509.0 L 856.0 509.0 L 856.0 493.0 Q 856.0 488.0 861.0 488.0 Z" fill="#E2E8F0"/>
+<line x1="856.0" y1="509.0" x2="1414.0" y2="509.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="863.0" y="502.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">A1 — Tenstar Robot RP2040 (16 МБ, Type-C)</text>
+<text x="863.0" y="522.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">MicroPython 1.1 · 2×I²C · UART1 · SPI1 · ADC3 · PIO WS2812</text>
+<polyline points="904.0,488.0 904.0,456.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="908.0" y="483.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="start">RUN</text>
+<line x1="900.0" y1="456.0" x2="904.0" y2="456.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="861.6" y="448.8" width="38.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="880.8" y="458.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">RUN←U1</text>
+<polyline points="976.0,488.0 976.0,456.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="980.0" y="483.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="start">GP6/WDI</text>
+<line x1="976.0" y1="456.0" x2="980.0" y2="456.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="980.0" y="448.8" width="38.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="999.2" y="458.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">WDI→U1</text>
+<polyline points="1062.0,488.0 1062.0,456.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1066.0" y="483.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#0277BD" text-anchor="start">GP29/ADC3</text>
+<line x1="1062.0" y1="456.0" x2="1066.0" y2="456.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1066.0" y="448.8" width="57.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="1094.7" y="458.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#0277BD" text-anchor="middle" font-weight="bold">VBAT_SENSE</text>
+<polyline points="1152.0,488.0 1152.0,472.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1156.0" y="483.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="start">GP20/TX</text>
+<line x1="1148.0" y1="472.0" x2="1152.0" y2="472.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1104.8" y="464.8" width="43.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1126.4" y="474.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">UART_TX</text>
+<polyline points="1234.0,488.0 1234.0,472.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1238.0" y="483.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="start">GP21/RX</text>
+<line x1="1234.0" y1="472.0" x2="1238.0" y2="472.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1238.0" y="464.8" width="43.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1259.6" y="474.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">UART_RX</text>
+<polyline points="1314.0,488.0 1314.0,456.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1318.0" y="483.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="start">GP16/HB</text>
+<line x1="1314.0" y1="456.0" x2="1318.0" y2="456.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1318.0" y="448.8" width="38.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1337.2" y="458.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">HB_ESP</text>
+<polyline points="1382.0,488.0 1382.0,472.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1386.0" y="483.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#AD1457" text-anchor="start">3V3</text>
+<line x1="1382.0" y1="472.0" x2="1386.0" y2="472.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1386.0" y="464.8" width="28.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="1400.5" y="474.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<polyline points="838.0,542.0 856.0,542.0" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.0" y="545.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#2E7D32" text-anchor="start">GP8 (I2C0_SDA)</text>
+<line x1="833.0" y1="542.0" x2="838.0" y2="542.0" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="784.6" y="534.8" width="48.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.1"/>
+<text x="808.8" y="544.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#2E7D32" text-anchor="middle" font-weight="bold">I2C0_SDA</text>
+<polyline points="838.0,568.0 856.0,568.0" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.0" y="571.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#2E7D32" text-anchor="start">GP9 (I2C0_SCL)</text>
+<line x1="833.0" y1="568.0" x2="838.0" y2="568.0" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="784.6" y="560.8" width="48.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.1"/>
+<text x="808.8" y="570.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#2E7D32" text-anchor="middle" font-weight="bold">I2C0_SCL</text>
+<polyline points="838.0,606.0 856.0,606.0" fill="none" stroke="#6A1B9A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.0" y="609.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#6A1B9A" text-anchor="start">GP26 (I2C1_SDA)</text>
+<line x1="833.0" y1="606.0" x2="838.0" y2="606.0" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="784.6" y="598.8" width="48.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="1.1"/>
+<text x="808.8" y="608.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#6A1B9A" text-anchor="middle" font-weight="bold">I2C1_SDA</text>
+<polyline points="838.0,632.0 856.0,632.0" fill="none" stroke="#6A1B9A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.0" y="635.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#6A1B9A" text-anchor="start">GP27 (I2C1_SCL)</text>
+<line x1="833.0" y1="632.0" x2="838.0" y2="632.0" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="784.6" y="624.8" width="48.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="1.1"/>
+<text x="808.8" y="634.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#6A1B9A" text-anchor="middle" font-weight="bold">I2C1_SCL</text>
+<polyline points="838.0,674.0 856.0,674.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.0" y="677.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#0277BD" text-anchor="start">GP18 (SENS_PWR0)</text>
+<line x1="833.0" y1="674.0" x2="838.0" y2="674.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="779.8" y="666.8" width="53.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="806.4" y="676.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#0277BD" text-anchor="middle" font-weight="bold">SENS_PWR0</text>
+<polyline points="838.0,700.0 856.0,700.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.0" y="703.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#0277BD" text-anchor="start">GP19 (SENS_PWR1)</text>
+<line x1="833.0" y1="700.0" x2="838.0" y2="700.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="779.8" y="692.8" width="53.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="806.4" y="702.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#0277BD" text-anchor="middle" font-weight="bold">SENS_PWR1</text>
+<polyline points="838.0,750.0 856.0,750.0" fill="none" stroke="#1E3A8A" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.0" y="753.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#1E3A8A" text-anchor="start">GND</text>
+<line x1="838.0" y1="750.0" x2="838.0" y2="757.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="829.5" y1="757.5" x2="846.5" y2="757.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="833.0" y1="761.0" x2="843.0" y2="761.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="836.2" y1="764.5" x2="839.8" y2="764.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="838.0" y="773.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#1E3A8A" text-anchor="middle" font-weight="bold">GND</text>
+<polyline points="1414.0,542.0 1432.0,542.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="545.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP4 (TFT_DC)</text>
+<line x1="1432.0" y1="542.0" x2="1437.0" y2="542.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="534.8" width="38.8" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1456.4" y="544.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_DC</text>
+<polyline points="1414.0,564.0 1432.0,564.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="567.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP13 (TFT_CS)</text>
+<line x1="1432.0" y1="564.0" x2="1437.0" y2="564.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="556.8" width="38.8" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1456.4" y="566.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_CS</text>
+<polyline points="1414.0,586.0 1432.0,586.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="589.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP14 (TFT_SCK)</text>
+<line x1="1432.0" y1="586.0" x2="1437.0" y2="586.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="578.8" width="43.6" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1458.8" y="588.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_SCK</text>
+<polyline points="1414.0,608.0 1432.0,608.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="611.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP15 (TFT_MOSI)</text>
+<line x1="1432.0" y1="608.0" x2="1437.0" y2="608.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="600.8" width="48.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1461.2" y="610.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_MOSI</text>
+<polyline points="1414.0,630.0 1432.0,630.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="633.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP28 (TFT_RST)</text>
+<line x1="1432.0" y1="630.0" x2="1437.0" y2="630.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="622.8" width="43.6" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1458.8" y="632.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_RST</text>
+<polyline points="1414.0,666.0 1432.0,666.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="669.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP10 (ENC_A)</text>
+<line x1="1432.0" y1="666.0" x2="1437.0" y2="666.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="658.8" width="34.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1454.0" y="668.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">ENC_A</text>
+<polyline points="1414.0,688.0 1432.0,688.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="691.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP11 (ENC_B)</text>
+<line x1="1432.0" y1="688.0" x2="1437.0" y2="688.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="680.8" width="34.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1454.0" y="690.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">ENC_B</text>
+<polyline points="1414.0,710.0 1432.0,710.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="713.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP12 (BTN)</text>
+<line x1="1432.0" y1="710.0" x2="1437.0" y2="710.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="702.8" width="43.6" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1458.8" y="712.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">ENC_BTN</text>
+<polyline points="1414.0,744.0 1432.0,744.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="747.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP0 (FLOW0)</text>
+<line x1="1432.0" y1="744.0" x2="1437.0" y2="744.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="736.8" width="34.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1454.0" y="746.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">FLOW0</text>
+<polyline points="1414.0,766.0 1432.0,766.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1408.0" y="769.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#00695C" text-anchor="end">GP1 (FLOW1)</text>
+<line x1="1432.0" y1="766.0" x2="1437.0" y2="766.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1437.0" y="758.8" width="34.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1454.0" y="768.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#00695C" text-anchor="middle" font-weight="bold">FLOW1</text>
+<polyline points="904.0,796.0 904.0,818.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="904.0" y="790.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle">GP7/DRN</text>
+<line x1="904.0" y1="818.0" x2="907.0" y2="818.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="907.0" y="810.8" width="52.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="933.0" y="820.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_DRAIN</text>
+<polyline points="1002.0,796.0 1002.0,818.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1002.0" y="790.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle">GP2/PMP</text>
+<line x1="1002.0" y1="818.0" x2="1005.0" y2="818.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1005.0" y="810.8" width="47.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1028.7" y="820.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_PUMP</text>
+<polyline points="1100.0,796.0 1100.0,818.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1100.0" y="790.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle">GP3/V0</text>
+<line x1="1100.0" y1="818.0" x2="1103.0" y2="818.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1103.0" y="810.8" width="38.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1122.0" y="820.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_V0</text>
+<polyline points="1198.0,796.0 1198.0,818.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1198.0" y="790.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle">GP5/V1</text>
+<line x1="1198.0" y1="818.0" x2="1201.0" y2="818.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1201.0" y="810.8" width="38.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1220.0" y="820.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_V1</text>
+<polyline points="1296.0,796.0 1296.0,818.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1296.0" y="790.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle">GP22/ESP</text>
+<line x1="1296.0" y1="818.0" x2="1299.0" y2="818.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1299.0" y="810.8" width="42.7" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1320.4" y="820.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_ESP</text>
+<polyline points="1394.0,796.0 1394.0,818.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1394.0" y="790.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle">GP17/AUX</text>
+<line x1="1394.0" y1="818.0" x2="1397.0" y2="818.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1397.0" y="810.8" width="47.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1420.7" y="820.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_AUX1</text>
+<rect x="988.0" y="546.0" width="206.0" height="134.0" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="996.0" y="564.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start" font-weight="bold">Штатная индикация A1:</text>
+<text x="996.0" y="581.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#15803D" text-anchor="start" font-weight="bold">• GP23 → WS2812 (КД 1.1):</text>
+<text x="1004.0" y="595.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">покой=зел., полив=син.,</text>
+<text x="1004.0" y="607.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">дренаж=бир., сервис=фиол.,</text>
+<text x="1004.0" y="619.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">настр.=жёлт.м., авар.=кр.м.</text>
+<text x="1004.0" y="631.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">(яркость ≤ 20%)</text>
+<text x="996.0" y="650.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="start">• GP25 LED; GP24 USR — NC</text>
+<text x="996.0" y="666.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#AD1457" text-anchor="start">• Питание: +3.3В (G4) / GND</text>
+<rect x="1204.0" y="546.0" width="198.0" height="134.0" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="1212.0" y="564.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start" font-weight="bold">Режимы выводов RP2040:</text>
+<text x="1212.0" y="582.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="start">• Реле OUT_*: Pin.OUT(1)</text>
+<text x="1220.0" y="595.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#475569" text-anchor="start">LOW-trigger = ВЫКЛ</text>
+<text x="1212.0" y="613.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="start">• ENC / FLOW: PULL_UP</text>
+<text x="1212.0" y="629.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="start">• HB_ESP (GP16): Pin.IN</text>
+<text x="1212.0" y="645.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#2E7D32" text-anchor="start">• I2C0 400к · I2C1 100к</text>
+<text x="1212.0" y="661.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#00695C" text-anchor="start">• UART1 115200 (20/21)</text>
+<rect x="1640.0" y="432.0" width="684.0" height="420.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="1648.0" y="422.0" width="432.4" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="1656.0" y="436.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">7. ИНТЕРФЕЙС ОПЕРАТОРА (H1, H2) И ДАТЧИКИ РАСХОДА (B5–B6)</text>
+<rect x="1714.0" y="456.0" width="252.0" height="198.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 1719.0 456.0 L 1961.0 456.0 Q 1966.0 456.0 1966.0 461.0 L 1966.0 477.0 L 1714.0 477.0 L 1714.0 461.0 Q 1714.0 456.0 1719.0 456.0 Z" fill="#E2E8F0"/>
+<line x1="1714.0" y1="477.0" x2="1966.0" y2="477.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="1721.0" y="470.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">H1 — TFT ST7735S 1.8″</text>
+<text x="1721.0" y="490.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">128×160, SPI1</text>
+<polyline points="1704.0,502.0 1714.0,502.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1720.0" y="505.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#00695C" text-anchor="start">DC (A0)</text>
+<line x1="1699.0" y1="502.0" x2="1704.0" y2="502.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1660.6" y="494.8" width="38.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1679.8" y="504.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_DC</text>
+<polyline points="1704.0,528.0 1714.0,528.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1720.0" y="531.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#00695C" text-anchor="start">CS</text>
+<line x1="1699.0" y1="528.0" x2="1704.0" y2="528.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1660.6" y="520.8" width="38.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1679.8" y="530.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_CS</text>
+<polyline points="1704.0,554.0 1714.0,554.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1720.0" y="557.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#00695C" text-anchor="start">SCL (SCK)</text>
+<line x1="1699.0" y1="554.0" x2="1704.0" y2="554.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1655.8" y="546.8" width="43.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1677.4" y="556.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_SCK</text>
+<polyline points="1704.0,580.0 1714.0,580.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1720.0" y="583.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#00695C" text-anchor="start">SDA (MOSI)</text>
+<line x1="1699.0" y1="580.0" x2="1704.0" y2="580.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1651.1" y="572.8" width="47.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1675.1" y="582.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_MOSI</text>
+<polyline points="1704.0,606.0 1714.0,606.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1720.0" y="609.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#00695C" text-anchor="start">RES (RST)</text>
+<line x1="1699.0" y1="606.0" x2="1704.0" y2="606.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1655.8" y="598.8" width="43.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1677.4" y="608.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">TFT_RST</text>
+<polyline points="1966.0,514.0 1978.0,514.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1960.0" y="517.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#AD1457" text-anchor="end">VCC</text>
+<line x1="1978.0" y1="514.0" x2="1981.0" y2="514.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1981.0" y="506.8" width="28.7" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="1995.3" y="516.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<polyline points="1966.0,552.0 1978.0,552.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1960.0" y="555.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#AD1457" text-anchor="end">LEDA*</text>
+<line x1="1978.0" y1="552.0" x2="1981.0" y2="552.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1981.0" y="544.8" width="33.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="1997.7" y="554.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3*</text>
+<polyline points="1966.0,594.0 1986.0,594.0" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1960.0" y="597.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#1E3A8A" text-anchor="end">GND</text>
+<line x1="1986.0" y1="594.0" x2="1986.0" y2="601.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1977.5" y1="601.5" x2="1994.5" y2="601.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1981.0" y1="605.0" x2="1991.0" y2="605.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1984.2" y1="608.5" x2="1987.8" y2="608.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="2118.0" y="456.0" width="194.0" height="198.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 2123.0 456.0 L 2307.0 456.0 Q 2312.0 456.0 2312.0 461.0 L 2312.0 477.0 L 2118.0 477.0 L 2118.0 461.0 Q 2118.0 456.0 2123.0 456.0 Z" fill="#E2E8F0"/>
+<line x1="2118.0" y1="477.0" x2="2312.0" y2="477.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="2125.0" y="470.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">H2 — Энкодер + кнопка</text>
+<text x="2125.0" y="490.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Внутр. PULL_UP RP2040</text>
+<polyline points="2108.0,506.0 2118.0,506.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2124.0" y="509.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#00695C" text-anchor="start">A (CLK)</text>
+<line x1="2103.0" y1="506.0" x2="2108.0" y2="506.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="2069.3" y="498.8" width="33.7" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="2086.2" y="508.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">ENC_A</text>
+<polyline points="2108.0,536.0 2118.0,536.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2124.0" y="539.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#00695C" text-anchor="start">B (DT)</text>
+<line x1="2103.0" y1="536.0" x2="2108.0" y2="536.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="2069.3" y="528.8" width="33.7" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="2086.2" y="538.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">ENC_B</text>
+<polyline points="2108.0,566.0 2118.0,566.0" fill="none" stroke="#00695C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2124.0" y="569.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#00695C" text-anchor="start">SW (BTN)</text>
+<line x1="2103.0" y1="566.0" x2="2108.0" y2="566.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="2059.8" y="558.8" width="43.2" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="2081.4" y="568.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#00695C" text-anchor="middle" font-weight="bold">ENC_BTN</text>
+<polyline points="2104.0,606.0 2118.0,606.0" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2124.0" y="609.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#1E3A8A" text-anchor="start">COM</text>
+<line x1="2104.0" y1="606.0" x2="2104.0" y2="613.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="2095.5" y1="613.5" x2="2112.5" y2="613.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="2099.0" y1="617.0" x2="2109.0" y2="617.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="2102.2" y1="620.5" x2="2105.8" y2="620.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="2208.0" y="536.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#475569" text-anchor="start">Без внешних R</text>
+<text x="2208.0" y="550.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#475569" text-anchor="start">(внутр. ~50 кОм)</text>
+<rect x="1708.0" y="676.0" width="210.0" height="158.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 1713.0 676.0 L 1913.0 676.0 Q 1918.0 676.0 1918.0 681.0 L 1918.0 697.0 L 1708.0 697.0 L 1708.0 681.0 Q 1708.0 676.0 1713.0 676.0 Z" fill="#E2E8F0"/>
+<line x1="1708.0" y1="697.0" x2="1918.0" y2="697.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="1715.0" y="690.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">B5 — TM02 — Расход 0</text>
+<text x="1715.0" y="710.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Датчик Холла</text>
+<polyline points="1698.0,720.0 1708.0,720.0" fill="none" stroke="#E65100" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1714.0" y="723.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#E65100" text-anchor="start">VCC*</text>
+<line x1="1695.0" y1="720.0" x2="1698.0" y2="720.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1666.3" y="712.8" width="28.7" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1680.7" y="722.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#E65100" text-anchor="middle" font-weight="bold">+5V*</text>
+<polyline points="1694.0,756.0 1708.0,756.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1714.0" y="759.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#1E3A8A" text-anchor="start">GND</text>
+<line x1="1694.0" y1="756.0" x2="1694.0" y2="763.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1685.5" y1="763.5" x2="1702.5" y2="763.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1689.0" y1="767.0" x2="1699.0" y2="767.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1692.2" y1="770.5" x2="1695.8" y2="770.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="1918.0,744.0 1930.0,744.0" fill="none" stroke="#00695C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1912.0" y="747.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="end">OUT (OK)</text>
+<line x1="1930.0" y1="744.0" x2="1933.0" y2="744.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1933.0" y="736.8" width="52.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1959.0" y="746.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#00695C" text-anchor="middle" font-weight="bold">FLOW0→GP0</text>
+<text x="1722.0" y="798.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#475569" text-anchor="start">Открытый коллектор;</text>
+<text x="1722.0" y="812.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#475569" text-anchor="start">подтяжка внутр. PULL_UP</text>
+<rect x="2046.0" y="676.0" width="212.0" height="158.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 2051.0 676.0 L 2253.0 676.0 Q 2258.0 676.0 2258.0 681.0 L 2258.0 697.0 L 2046.0 697.0 L 2046.0 681.0 Q 2046.0 676.0 2051.0 676.0 Z" fill="#E2E8F0"/>
+<line x1="2046.0" y1="697.0" x2="2258.0" y2="697.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="2053.0" y="690.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">B6 — TM02 — Расход 1</text>
+<text x="2053.0" y="710.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Датчик Холла</text>
+<polyline points="2034.0,720.0 2046.0,720.0" fill="none" stroke="#E65100" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2052.0" y="723.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#E65100" text-anchor="start">VCC*</text>
+<line x1="2031.0" y1="720.0" x2="2034.0" y2="720.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="2002.3" y="712.8" width="28.7" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="2016.7" y="722.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#E65100" text-anchor="middle" font-weight="bold">+5V*</text>
+<polyline points="2030.0,756.0 2046.0,756.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2052.0" y="759.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.7" fill="#1E3A8A" text-anchor="start">GND</text>
+<line x1="2030.0" y1="756.0" x2="2030.0" y2="763.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="2021.5" y1="763.5" x2="2038.5" y2="763.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="2025.0" y1="767.0" x2="2035.0" y2="767.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="2028.2" y1="770.5" x2="2031.8" y2="770.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="2258.0,734.0 2266.0,734.0" fill="none" stroke="#00695C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2252.0" y="737.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="end">OUT</text>
+<line x1="2266.0" y1="734.0" x2="2268.0" y2="734.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="2268.0" y="726.8" width="51.5" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="2293.7" y="736.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#00695C" text-anchor="middle" font-weight="bold">FLOW1→GP1</text>
+<text x="2054.0" y="798.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#475569" text-anchor="start">* Питание B5–B6 и LEDA H1</text>
+<text x="2054.0" y="812.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#475569" text-anchor="start">уточнить по паспортам плат</text>
+<rect x="36.0" y="872.0" width="780.0" height="712.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="44.0" y="862.0" width="547.6" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="52.0" y="876.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">8. ДАТЧИКИ LM393 (B1–B4) И АППАРАТНАЯ БЛОКИРОВКА КЛАПАНОВ (Q1–Q2, R7–R10)</text>
+<rect x="136.0" y="898.0" width="218.0" height="112.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 141.0 898.0 L 349.0 898.0 Q 354.0 898.0 354.0 903.0 L 354.0 919.0 L 136.0 919.0 L 136.0 903.0 Q 136.0 898.0 141.0 898.0 Z" fill="#E2E8F0"/>
+<line x1="136.0" y1="919.0" x2="354.0" y2="919.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="143.0" y="912.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">B1 — LM393 — Почва 0</text>
+<text x="143.0" y="932.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Электрод влажности 0</text>
+<polyline points="126.0,946.0 136.0,946.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.0" y="949.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="start">VCC</text>
+<line x1="123.0" y1="946.0" x2="126.0" y2="946.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="71.5" y="938.8" width="51.5" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="97.3" y="948.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#0277BD" text-anchor="middle" font-weight="bold">SENS_PWR0</text>
+<polyline points="122.0,980.0 136.0,980.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.0" y="983.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="start">GND</text>
+<line x1="122.0" y1="980.0" x2="122.0" y2="987.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="113.5" y1="987.5" x2="130.5" y2="987.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="117.0" y1="991.0" x2="127.0" y2="991.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="120.2" y1="994.5" x2="123.8" y2="994.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="354.0,946.0 366.0,946.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="348.0" y="949.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="end">AO</text>
+<line x1="366.0" y1="946.0" x2="369.0" y2="946.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="369.0" y="938.8" width="47.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="392.7" y="948.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#0277BD" text-anchor="middle" font-weight="bold">AO_B1→A0</text>
+<text x="348.0" y="985.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#475569" text-anchor="end">DO (не исп.)</text>
+<rect x="136.0" y="1032.0" width="218.0" height="112.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 141.0 1032.0 L 349.0 1032.0 Q 354.0 1032.0 354.0 1037.0 L 354.0 1053.0 L 136.0 1053.0 L 136.0 1037.0 Q 136.0 1032.0 141.0 1032.0 Z" fill="#E2E8F0"/>
+<line x1="136.0" y1="1053.0" x2="354.0" y2="1053.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="143.0" y="1046.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">B2 — LM393 — Почва 1</text>
+<text x="143.0" y="1066.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Электрод влажности 1</text>
+<polyline points="126.0,1080.0 136.0,1080.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.0" y="1083.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="start">VCC</text>
+<line x1="123.0" y1="1080.0" x2="126.0" y2="1080.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="71.5" y="1072.8" width="51.5" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="97.3" y="1082.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#0277BD" text-anchor="middle" font-weight="bold">SENS_PWR1</text>
+<polyline points="122.0,1114.0 136.0,1114.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.0" y="1117.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="start">GND</text>
+<line x1="122.0" y1="1114.0" x2="122.0" y2="1121.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="113.5" y1="1121.5" x2="130.5" y2="1121.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="117.0" y1="1125.0" x2="127.0" y2="1125.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="120.2" y1="1128.5" x2="123.8" y2="1128.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="354.0,1080.0 366.0,1080.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="348.0" y="1083.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="end">AO</text>
+<line x1="366.0" y1="1080.0" x2="369.0" y2="1080.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="369.0" y="1072.8" width="47.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="392.7" y="1082.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#0277BD" text-anchor="middle" font-weight="bold">AO_B2→A1</text>
+<text x="348.0" y="1119.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#475569" text-anchor="end">DO (не исп.)</text>
+<rect x="466.0" y="916.0" width="334.0" height="110.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="478.0" y="936.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.6" fill="#0F172A" text-anchor="start" font-weight="bold">Питание почвенных датчиков B1–B2:</text>
+<text x="478.0" y="954.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">• Импульсное +3.3 В от GP18 / GP19 (SENS_PWR0/1)</text>
+<text x="478.0" y="970.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">• Включаются на ~60 с перед замером (раз в 3 ч)</text>
+<text x="478.0" y="986.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">• Выходы DO на B1–B2 не используются</text>
+<text x="478.0" y="1004.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#AD1457" text-anchor="start">• Питание B3–B4 постоянное от шины +3.3 В</text>
+<rect x="466.0" y="1044.0" width="334.0" height="136.0" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="478.0" y="1064.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#92400E" text-anchor="start" font-weight="bold">Аппаратная блокировка клапанов (КД §1.6, §2.2):</text>
+<text x="478.0" y="1084.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start">• Сухо (DO=HIGH) → Q1/Q2 откр. → K1.6/7 ВКЛ →</text>
+<text x="486.0" y="1098.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start">контакт NO замкнут → полив разрешён.</text>
+<text x="478.0" y="1116.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#C62828" text-anchor="start">• Мокро (DO=LOW) / обрыв / отказ питания →</text>
+<text x="486.0" y="1130.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#C62828" text-anchor="start" font-weight="bold">Q1/Q2 закр. → K1.6/7 ВЫКЛ → КЛАПАН ЗАКРЫТ!</text>
+<text x="478.0" y="1152.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#475569" text-anchor="start">Не зависит от прошивки RP2040 и ESP32.</text>
+<text x="478.0" y="1168.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#475569" text-anchor="start">Допустимая замена Q1–Q2: MMBT3904 (SOT-23).</text>
+<rect x="136.0" y="1206.0" width="218.0" height="146.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 141.0 1206.0 L 349.0 1206.0 Q 354.0 1206.0 354.0 1211.0 L 354.0 1227.0 L 136.0 1227.0 L 136.0 1211.0 Q 136.0 1206.0 141.0 1206.0 Z" fill="#E2E8F0"/>
+<line x1="136.0" y1="1227.0" x2="354.0" y2="1227.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="143.0" y="1220.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">B3 — LM393 — Поддон 0</text>
+<text x="143.0" y="1240.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Питание постоянное +3.3В</text>
+<polyline points="126.0,1258.0 136.0,1258.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.0" y="1261.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#AD1457" text-anchor="start">VCC</text>
+<line x1="123.0" y1="1258.0" x2="126.0" y2="1258.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="94.3" y="1250.8" width="28.7" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="108.7" y="1260.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<polyline points="122.0,1300.0 136.0,1300.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.0" y="1303.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="start">GND</text>
+<line x1="122.0" y1="1300.0" x2="122.0" y2="1307.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="113.5" y1="1307.5" x2="130.5" y2="1307.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="117.0" y1="1311.0" x2="127.0" y2="1311.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="120.2" y1="1314.5" x2="123.8" y2="1314.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="354.0,1246.0 366.0,1246.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="348.0" y="1249.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="end">AO</text>
+<line x1="366.0" y1="1246.0" x2="369.0" y2="1246.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="369.0" y="1238.8" width="47.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="392.7" y="1248.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#0277BD" text-anchor="middle" font-weight="bold">AO_B3→A2</text>
+<polyline points="354.0,1306.0 446.0,1306.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="348.0" y="1309.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#B45309" text-anchor="end">DO0</text>
+<circle cx="658.0" cy="1280.0" r="13.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<line x1="653.0" y1="1272.0" x2="653.0" y2="1288.0" stroke="#B45309" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="642.0" y1="1280.0" x2="653.0" y2="1280.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="653.0" y1="1276.5" x2="662.0" y2="1271.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="662.0" y1="1271.0" x2="662.0" y2="1264.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="653.0" y1="1283.5" x2="662.0" y2="1289.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="662.0" y1="1289.0" x2="662.0" y2="1296.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="662.0,1289.0 656.5,1288.0 660.5,1284.0" fill="#B45309"/>
+<text x="675.0" y="1277.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.3" fill="#0F172A" text-anchor="start" font-weight="bold">Q1</text>
+<text x="675.0" y="1287.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#475569" text-anchor="start">BC817</text>
+<line x1="494.0" y1="1306.0" x2="508.0" y2="1306.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="508.0" y="1301.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<line x1="536.0" y1="1306.0" x2="550.0" y2="1306.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<text x="522.0" y="1299.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R7 1 кОм</text>
+<polyline points="446.0,1306.0 494.0,1306.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="550.0,1306.0 594.0,1306.0 594.0,1280.0 642.0,1280.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="594.0" cy="1280.0" r="3.1" fill="#B45309"/>
+<line x1="594.0" y1="1304.0" x2="594.0" y2="1313.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="589.5" y="1313.0" width="9.0" height="26.0" rx="0" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<line x1="594.0" y1="1339.0" x2="594.0" y2="1348.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<text x="586.0" y="1324.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="end" font-weight="bold">R9</text>
+<text x="586.0" y="1334.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="end">10 кОм</text>
+<polyline points="594.0,1280.0 594.0,1304.0" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="594.0" y1="1348.0" x2="594.0" y2="1355.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="585.5" y1="1355.5" x2="602.5" y2="1355.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="589.0" y1="1359.0" x2="599.0" y2="1359.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="592.2" y1="1362.5" x2="595.8" y2="1362.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="662.0,1296.0 662.0,1322.0" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="662.0" y1="1322.0" x2="662.0" y2="1329.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="653.5" y1="1329.5" x2="670.5" y2="1329.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="657.0" y1="1333.0" x2="667.0" y2="1333.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="660.2" y1="1336.5" x2="663.8" y2="1336.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="662.0,1264.0 662.0,1234.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="662.0" y1="1234.0" x2="667.0" y2="1234.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="667.0" y="1226.8" width="48.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="691.5" y="1236.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#B45309" text-anchor="middle" font-weight="bold">→ K1:IN6</text>
+<rect x="136.0" y="1392.0" width="218.0" height="146.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+<path d="M 141.0 1392.0 L 349.0 1392.0 Q 354.0 1392.0 354.0 1397.0 L 354.0 1413.0 L 136.0 1413.0 L 136.0 1397.0 Q 136.0 1392.0 141.0 1392.0 Z" fill="#E2E8F0"/>
+<line x1="136.0" y1="1413.0" x2="354.0" y2="1413.0" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+<text x="143.0" y="1406.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.6" fill="#0F172A" text-anchor="start" font-weight="bold">B4 — LM393 — Поддон 1</text>
+<text x="143.0" y="1426.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#475569" text-anchor="start">Питание постоянное +3.3В</text>
+<polyline points="126.0,1444.0 136.0,1444.0" fill="none" stroke="#AD1457" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.0" y="1447.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#AD1457" text-anchor="start">VCC</text>
+<line x1="123.0" y1="1444.0" x2="126.0" y2="1444.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="94.3" y="1436.8" width="28.7" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="108.7" y="1446.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<polyline points="122.0,1486.0 136.0,1486.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="142.0" y="1489.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#1E3A8A" text-anchor="start">GND</text>
+<line x1="122.0" y1="1486.0" x2="122.0" y2="1493.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="113.5" y1="1493.5" x2="130.5" y2="1493.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="117.0" y1="1497.0" x2="127.0" y2="1497.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="120.2" y1="1500.5" x2="123.8" y2="1500.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="354.0,1432.0 366.0,1432.0" fill="none" stroke="#0277BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="348.0" y="1435.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#0277BD" text-anchor="end">AO</text>
+<line x1="366.0" y1="1432.0" x2="369.0" y2="1432.0" stroke="#0277BD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="369.0" y="1424.8" width="47.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#0277BD" stroke-width="1.1"/>
+<text x="392.7" y="1434.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#0277BD" text-anchor="middle" font-weight="bold">AO_B4→A3</text>
+<polyline points="354.0,1492.0 446.0,1492.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="348.0" y="1495.0" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#B45309" text-anchor="end">DO1</text>
+<circle cx="658.0" cy="1466.0" r="13.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<line x1="653.0" y1="1458.0" x2="653.0" y2="1474.0" stroke="#B45309" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="642.0" y1="1466.0" x2="653.0" y2="1466.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="653.0" y1="1462.5" x2="662.0" y2="1457.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="662.0" y1="1457.0" x2="662.0" y2="1450.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="653.0" y1="1469.5" x2="662.0" y2="1475.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="662.0" y1="1475.0" x2="662.0" y2="1482.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="662.0,1475.0 656.5,1474.0 660.5,1470.0" fill="#B45309"/>
+<text x="675.0" y="1463.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.3" fill="#0F172A" text-anchor="start" font-weight="bold">Q2</text>
+<text x="675.0" y="1473.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#475569" text-anchor="start">BC817</text>
+<line x1="494.0" y1="1492.0" x2="508.0" y2="1492.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="508.0" y="1487.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<line x1="536.0" y1="1492.0" x2="550.0" y2="1492.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<text x="522.0" y="1485.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R8 1 кОм</text>
+<polyline points="446.0,1492.0 494.0,1492.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="550.0,1492.0 594.0,1492.0 594.0,1466.0 642.0,1466.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="594.0" cy="1466.0" r="3.1" fill="#B45309"/>
+<line x1="594.0" y1="1490.0" x2="594.0" y2="1499.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="589.5" y="1499.0" width="9.0" height="26.0" rx="0" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<line x1="594.0" y1="1525.0" x2="594.0" y2="1534.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<text x="586.0" y="1510.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="end" font-weight="bold">R10</text>
+<text x="586.0" y="1520.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#475569" text-anchor="end">10 кОм</text>
+<polyline points="594.0,1466.0 594.0,1490.0" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="594.0" y1="1534.0" x2="594.0" y2="1541.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="585.5" y1="1541.5" x2="602.5" y2="1541.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="589.0" y1="1545.0" x2="599.0" y2="1545.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="592.2" y1="1548.5" x2="595.8" y2="1548.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="662.0,1482.0 662.0,1508.0" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="662.0" y1="1508.0" x2="662.0" y2="1515.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="653.5" y1="1515.5" x2="670.5" y2="1515.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="657.0" y1="1519.0" x2="667.0" y2="1519.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="660.2" y1="1522.5" x2="663.8" y2="1522.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="662.0,1450.0 662.0,1420.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="662.0" y1="1420.0" x2="667.0" y2="1420.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="667.0" y="1412.8" width="48.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="691.5" y="1422.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#B45309" text-anchor="middle" font-weight="bold">→ K1:IN7</text>
+<rect x="834.0" y="872.0" width="1490.0" height="712.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="842.0" y="862.0" width="677.2" height="20.0" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="850.0" y="876.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="start" font-weight="bold">9. РЕЛЕЙНЫЙ МОДУЛЬ K1 (8 КАНАЛОВ, LOW-TRIGGER, JD-VCC=+5В, VCC=+3.3В) И ИСПОЛНИТЕЛЬНЫЕ ЦЕПИ</text>
+<rect x="850.0" y="898.0" width="1458.0" height="524.0" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+<path d="M 855 898 L 2303 898 Q 2308 898 2308 903 L 2308 926 L 850 926 L 850 903 Q 850 898 855 898 Z" fill="#E2E8F0"/>
+<line x1="850.0" y1="926.0" x2="2308.0" y2="926.0" stroke="#1E293B" stroke-width="1.2" stroke-linecap="round"/>
+<text x="860.0" y="916.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.2" fill="#0F172A" text-anchor="start" font-weight="bold">K1 — Релейный модуль 8-канальный (LOW-trigger, оптоизоляция; перемычка JD-VCC СНЯТА: JD-VCC=+5В, VCC=+3.3В, GND=общий)</text>
+<rect x="858.0" y="930.0" width="1442.0" height="32.0" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="870.0" y="950.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#00695C" text-anchor="start" font-weight="bold">УПРАВЛЯЮЩИЕ ВХОДЫ (R1–R6 к +3.3В / Q1–Q2)</text>
+<text x="1338.0" y="950.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#0F172A" text-anchor="start" font-weight="bold">Питание K1:</text>
+<line x1="1408.0" y1="946.0" x2="1410.0" y2="946.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1410.0" y="938.8" width="56.1" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1438.0" y="948.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#E65100" text-anchor="middle" font-weight="bold">JD-VCC=+5V</text>
+<line x1="1500.0" y1="946.0" x2="1502.0" y2="946.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1502.0" y="938.8" width="46.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="1525.4" y="948.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#AD1457" text-anchor="middle" font-weight="bold">VCC=+3V3</text>
+<line x1="1582.0" y1="946.0" x2="1584.0" y2="946.0" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1584.0" y="938.8" width="23.8" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.1"/>
+<text x="1595.9" y="948.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#1E3A8A" text-anchor="middle" font-weight="bold">GND</text>
+<text x="1686.0" y="950.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#E65100" text-anchor="start" font-weight="bold">СИЛОВЫЕ КОНТАКТЫ И НАГРУЗКИ (+5В / +12В, D1–D4)</text>
+<line x1="1528.0" y1="962.0" x2="1528.0" y2="1422.0" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6,4"/>
+<line x1="862.0" y1="992.0" x2="866.0" y2="992.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866.0" y="984.8" width="83.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="907.5" y="994.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_DRAIN (GP7)</text>
+<polyline points="982.0,992.0 1022.0,992.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1022.0" cy="992.0" r="3.1" fill="#00695C"/>
+<polyline points="1022.0,992.0 1022.0,980.0 1038.0,980.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1050.0" y1="980.0" x2="1060.0" y2="980.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1060.0" y="975.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.5"/>
+<line x1="1088.0" y1="980.0" x2="1098.0" y2="980.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1074.0" y="973.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R1 10к</text>
+<polyline points="1038.0,980.0 1050.0,980.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1098.0,980.0 1132.0,980.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1132.0" cy="980.0" r="3.1" fill="#AD1457"/>
+<polyline points="1022.0,992.0 1168.0,992.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1168.0" y="979.0" width="344.0" height="26.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="1178.0" y="995.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">IN1</text>
+<text x="1216.0" y="995.2" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start">К1.1 — Помпа дренажа</text>
+<text x="1486.0" y="995.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#475569" text-anchor="middle">LOW</text>
+<line x1="1581.0" y1="992.0" x2="1584.0" y2="992.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1556.4" y="984.8" width="24.6" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1568.7" y="994.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#E65100" text-anchor="middle" font-weight="bold">+5V</text>
+<polyline points="1584.0,992.0 1608.0,992.0" fill="none" stroke="#E65100" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1608.0" y1="992.0" x2="1619.0" y2="992.0" stroke="#E65100" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1645.0" y1="992.0" x2="1656.0" y2="992.0" stroke="#E65100" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1619.0" cy="992.0" r="2.2" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<circle cx="1645.0" cy="992.0" r="2.2" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<line x1="1621.0" y1="991.0" x2="1643.0" y2="983.0" stroke="#E65100" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1632.0" y="980.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="middle" font-weight="bold">K1.1 NO</text>
+<polyline points="1656.0,992.0 1812.0,992.0" fill="none" stroke="#E65100" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1762.0" cy="992.0" r="3.1" fill="#E65100"/>
+<circle cx="1828" cy="992" r="15.5" fill="#FFF7ED" stroke="#E65100" stroke-width="1.7"/>
+<text x="1828.0" y="995.8" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.4" fill="#E65100" text-anchor="middle" font-weight="bold">M2</text>
+<polyline points="1843.5,992.0 1868.0,992.0 1868.0,997.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1868.0" y1="997.0" x2="1868.0" y2="1004.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1859.5" y1="1004.5" x2="1876.5" y2="1004.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1863.0" y1="1008.0" x2="1873.0" y2="1008.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1866.2" y1="1011.5" x2="1869.8" y2="1011.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="1762.0,992.0 1762.0,975.0 1924.0,975.0 1924.0,980.0" fill="none" stroke="#E65100" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1924.0" y1="980.0" x2="1924.0" y2="986.5" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1924.0" y1="997.5" x2="1924.0" y2="1004.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="1924.0,986.5 1918.5,997.5 1929.5,997.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<line x1="1918.5" y1="986.5" x2="1929.5" y2="986.5" stroke="#E65100" stroke-width="1.9" stroke-linecap="round"/>
+<text x="1932.5" y="990.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">D2</text>
+<text x="1932.5" y="999.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">1N5408</text>
+<polyline points="1924.0,1004.0 1924.0,1002.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1924.0" y1="1002.0" x2="1924.0" y2="1009.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1915.5" y1="1009.5" x2="1932.5" y2="1009.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1919.0" y1="1013.0" x2="1929.0" y2="1013.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1922.2" y1="1016.5" x2="1925.8" y2="1016.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="2012.0" y="989.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">Помпа дренажа (мотор 370)</text>
+<text x="2012.0" y="1002.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">3.7–5 В, ≤0.5 А · обратн. D2</text>
+<line x1="856.0" y1="1021.0" x2="2302.0" y2="1021.0" stroke="#E2E8F0" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="862.0" y1="1050.0" x2="866.0" y2="1050.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866.0" y="1042.8" width="78.1" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="905.0" y="1052.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_PUMP (GP2)</text>
+<polyline points="982.0,1050.0 1022.0,1050.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1022.0" cy="1050.0" r="3.1" fill="#00695C"/>
+<polyline points="1022.0,1050.0 1022.0,1038.0 1038.0,1038.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1050.0" y1="1038.0" x2="1060.0" y2="1038.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1060.0" y="1033.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.5"/>
+<line x1="1088.0" y1="1038.0" x2="1098.0" y2="1038.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1074.0" y="1031.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R2 10к</text>
+<polyline points="1038.0,1038.0 1050.0,1038.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1098.0,1038.0 1132.0,1038.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1132.0" cy="1038.0" r="3.1" fill="#AD1457"/>
+<polyline points="1022.0,1050.0 1168.0,1050.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1168.0" y="1037.0" width="344.0" height="26.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="1178.0" y="1053.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">IN2</text>
+<text x="1216.0" y="1053.2" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start">К1.2 — Насос полива</text>
+<text x="1486.0" y="1053.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#475569" text-anchor="middle">LOW</text>
+<line x1="1581.0" y1="1050.0" x2="1584.0" y2="1050.0" stroke="#C62828" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1551.5" y="1042.8" width="29.5" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#C62828" stroke-width="1.1"/>
+<text x="1566.3" y="1052.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#C62828" text-anchor="middle" font-weight="bold">+12V</text>
+<polyline points="1584.0,1050.0 1608.0,1050.0" fill="none" stroke="#C62828" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1608.0" y1="1050.0" x2="1619.0" y2="1050.0" stroke="#C62828" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1645.0" y1="1050.0" x2="1656.0" y2="1050.0" stroke="#C62828" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1619.0" cy="1050.0" r="2.2" fill="#FFFFFF" stroke="#C62828" stroke-width="1.4"/>
+<circle cx="1645.0" cy="1050.0" r="2.2" fill="#FFFFFF" stroke="#C62828" stroke-width="1.4"/>
+<line x1="1621.0" y1="1049.0" x2="1643.0" y2="1041.0" stroke="#C62828" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1632.0" y="1038.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="middle" font-weight="bold">K1.2 NO</text>
+<polyline points="1656.0,1050.0 1812.0,1050.0" fill="none" stroke="#C62828" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1762.0" cy="1050.0" r="3.1" fill="#C62828"/>
+<circle cx="1828" cy="1050" r="15.5" fill="#FEF2F2" stroke="#C62828" stroke-width="1.7"/>
+<text x="1828.0" y="1053.8" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.4" fill="#C62828" text-anchor="middle" font-weight="bold">M1</text>
+<polyline points="1843.5,1050.0 1868.0,1050.0 1868.0,1055.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1868.0" y1="1055.0" x2="1868.0" y2="1062.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1859.5" y1="1062.5" x2="1876.5" y2="1062.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1863.0" y1="1066.0" x2="1873.0" y2="1066.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1866.2" y1="1069.5" x2="1869.8" y2="1069.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="1762.0,1050.0 1762.0,1033.0 1924.0,1033.0 1924.0,1038.0" fill="none" stroke="#C62828" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1924.0" y1="1038.0" x2="1924.0" y2="1044.5" stroke="#C62828" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1924.0" y1="1055.5" x2="1924.0" y2="1062.0" stroke="#C62828" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="1924.0,1044.5 1918.5,1055.5 1929.5,1055.5" fill="#FFFFFF" stroke="#C62828" stroke-width="1.4"/>
+<line x1="1918.5" y1="1044.5" x2="1929.5" y2="1044.5" stroke="#C62828" stroke-width="1.9" stroke-linecap="round"/>
+<text x="1932.5" y="1048.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">D1</text>
+<text x="1932.5" y="1057.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">1N5408</text>
+<polyline points="1924.0,1062.0 1924.0,1060.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1924.0" y1="1060.0" x2="1924.0" y2="1067.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1915.5" y1="1067.5" x2="1932.5" y2="1067.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1919.0" y1="1071.0" x2="1929.0" y2="1071.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1922.2" y1="1074.5" x2="1925.8" y2="1074.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="2012.0" y="1047.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">Насос полива (12 В, 3.6 Вт)</text>
+<text x="2012.0" y="1060.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">Шина «12 В», ≈0.3 А · обратн. D1</text>
+<line x1="856.0" y1="1079.0" x2="2302.0" y2="1079.0" stroke="#E2E8F0" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="862.0" y1="1108.0" x2="866.0" y2="1108.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866.0" y="1100.8" width="68.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="900.2" y="1110.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_V0 (GP3)</text>
+<polyline points="982.0,1108.0 1022.0,1108.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1022.0" cy="1108.0" r="3.1" fill="#00695C"/>
+<polyline points="1022.0,1108.0 1022.0,1096.0 1038.0,1096.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1050.0" y1="1096.0" x2="1060.0" y2="1096.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1060.0" y="1091.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.5"/>
+<line x1="1088.0" y1="1096.0" x2="1098.0" y2="1096.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1074.0" y="1089.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R3 10к</text>
+<polyline points="1038.0,1096.0 1050.0,1096.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1098.0,1096.0 1132.0,1096.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1132.0" cy="1096.0" r="3.1" fill="#AD1457"/>
+<polyline points="1022.0,1108.0 1168.0,1108.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1168.0" y="1095.0" width="344.0" height="26.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="1178.0" y="1111.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">IN3</text>
+<text x="1216.0" y="1111.2" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start">К1.3 — Клапан 0 (раб.)</text>
+<text x="1486.0" y="1111.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#475569" text-anchor="middle">LOW</text>
+<polyline points="1592.0,1282.0 1592.0,1108.0 1608.0,1108.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1592.0" cy="1108.0" r="3.1" fill="#B45309"/>
+<line x1="1608.0" y1="1108.0" x2="1619.0" y2="1108.0" stroke="#E65100" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1645.0" y1="1108.0" x2="1656.0" y2="1108.0" stroke="#E65100" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1619.0" cy="1108.0" r="2.2" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<circle cx="1645.0" cy="1108.0" r="2.2" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<line x1="1621.0" y1="1107.0" x2="1643.0" y2="1099.0" stroke="#E65100" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1632.0" y="1096.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="middle" font-weight="bold">K1.3 NO</text>
+<polyline points="1656.0,1108.0 1812.0,1108.0" fill="none" stroke="#E65100" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1762.0" cy="1108.0" r="3.1" fill="#E65100"/>
+<rect x="1812.0" y="1095.0" width="40.0" height="26.0" rx="3" fill="#FFF7ED" stroke="#E65100" stroke-width="1.6"/>
+<text x="1832.0" y="1111.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.2" fill="#E65100" text-anchor="middle" font-weight="bold">V0</text>
+<polyline points="1852.0,1108.0 1876.0,1108.0 1876.0,1113.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1876.0" y1="1113.0" x2="1876.0" y2="1120.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1867.5" y1="1120.5" x2="1884.5" y2="1120.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1871.0" y1="1124.0" x2="1881.0" y2="1124.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1874.2" y1="1127.5" x2="1877.8" y2="1127.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="1762.0,1108.0 1762.0,1091.0 1924.0,1091.0 1924.0,1096.0" fill="none" stroke="#E65100" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1924.0" y1="1096.0" x2="1924.0" y2="1102.5" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1924.0" y1="1113.5" x2="1924.0" y2="1120.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="1924.0,1102.5 1918.5,1113.5 1929.5,1113.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<line x1="1918.5" y1="1102.5" x2="1929.5" y2="1102.5" stroke="#E65100" stroke-width="1.9" stroke-linecap="round"/>
+<text x="1932.5" y="1106.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">D3</text>
+<text x="1932.5" y="1115.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">1N4007</text>
+<polyline points="1924.0,1120.0 1924.0,1118.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1924.0" y1="1118.0" x2="1924.0" y2="1125.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1915.5" y1="1125.5" x2="1932.5" y2="1125.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1919.0" y1="1129.0" x2="1929.0" y2="1129.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1922.2" y1="1132.5" x2="1925.8" y2="1132.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="2012.0" y="1105.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">Клапан 0 (НЗ, питание +5В)</text>
+<text x="2012.0" y="1118.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#B45309" text-anchor="start">Через K1.6 (NO) → K1.3 (NO) · D3</text>
+<line x1="856.0" y1="1137.0" x2="2302.0" y2="1137.0" stroke="#E2E8F0" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="862.0" y1="1166.0" x2="866.0" y2="1166.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866.0" y="1158.8" width="68.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="900.2" y="1168.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_V1 (GP5)</text>
+<polyline points="982.0,1166.0 1022.0,1166.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1022.0" cy="1166.0" r="3.1" fill="#00695C"/>
+<polyline points="1022.0,1166.0 1022.0,1154.0 1038.0,1154.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1050.0" y1="1154.0" x2="1060.0" y2="1154.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1060.0" y="1149.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.5"/>
+<line x1="1088.0" y1="1154.0" x2="1098.0" y2="1154.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1074.0" y="1147.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R4 10к</text>
+<polyline points="1038.0,1154.0 1050.0,1154.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1098.0,1154.0 1132.0,1154.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1132.0" cy="1154.0" r="3.1" fill="#AD1457"/>
+<polyline points="1022.0,1166.0 1168.0,1166.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1168.0" y="1153.0" width="344.0" height="26.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="1178.0" y="1169.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">IN4</text>
+<text x="1216.0" y="1169.2" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start">К1.4 — Клапан 1 (раб.)</text>
+<text x="1486.0" y="1169.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#475569" text-anchor="middle">LOW</text>
+<polyline points="1574.0,1340.0 1574.0,1166.0 1608.0,1166.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1574.0" cy="1166.0" r="3.1" fill="#B45309"/>
+<line x1="1608.0" y1="1166.0" x2="1619.0" y2="1166.0" stroke="#E65100" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1645.0" y1="1166.0" x2="1656.0" y2="1166.0" stroke="#E65100" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1619.0" cy="1166.0" r="2.2" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<circle cx="1645.0" cy="1166.0" r="2.2" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<line x1="1621.0" y1="1165.0" x2="1643.0" y2="1157.0" stroke="#E65100" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1632.0" y="1154.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="middle" font-weight="bold">K1.4 NO</text>
+<polyline points="1656.0,1166.0 1812.0,1166.0" fill="none" stroke="#E65100" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1762.0" cy="1166.0" r="3.1" fill="#E65100"/>
+<rect x="1812.0" y="1153.0" width="40.0" height="26.0" rx="3" fill="#FFF7ED" stroke="#E65100" stroke-width="1.6"/>
+<text x="1832.0" y="1169.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.2" fill="#E65100" text-anchor="middle" font-weight="bold">V1</text>
+<polyline points="1852.0,1166.0 1876.0,1166.0 1876.0,1171.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1876.0" y1="1171.0" x2="1876.0" y2="1178.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1867.5" y1="1178.5" x2="1884.5" y2="1178.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1871.0" y1="1182.0" x2="1881.0" y2="1182.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1874.2" y1="1185.5" x2="1877.8" y2="1185.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="1762.0,1166.0 1762.0,1149.0 1924.0,1149.0 1924.0,1154.0" fill="none" stroke="#E65100" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1924.0" y1="1154.0" x2="1924.0" y2="1160.5" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1924.0" y1="1171.5" x2="1924.0" y2="1178.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="1924.0,1160.5 1918.5,1171.5 1929.5,1171.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<line x1="1918.5" y1="1160.5" x2="1929.5" y2="1160.5" stroke="#E65100" stroke-width="1.9" stroke-linecap="round"/>
+<text x="1932.5" y="1164.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="start" font-weight="bold">D4</text>
+<text x="1932.5" y="1173.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.5" fill="#475569" text-anchor="start">1N4007</text>
+<polyline points="1924.0,1178.0 1924.0,1176.0" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1924.0" y1="1176.0" x2="1924.0" y2="1183.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1915.5" y1="1183.5" x2="1932.5" y2="1183.5" stroke="#1E3A8A" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1919.0" y1="1187.0" x2="1929.0" y2="1187.0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1922.2" y1="1190.5" x2="1925.8" y2="1190.5" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/>
+<text x="2012.0" y="1163.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">Клапан 1 (НЗ, питание +5В)</text>
+<text x="2012.0" y="1176.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#B45309" text-anchor="start">Через K1.7 (NO) → K1.4 (NO) · D4</text>
+<line x1="856.0" y1="1195.0" x2="2302.0" y2="1195.0" stroke="#E2E8F0" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="862.0" y1="1224.0" x2="866.0" y2="1224.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866.0" y="1216.8" width="78.1" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="905.0" y="1226.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_ESP (GP22)</text>
+<polyline points="982.0,1224.0 1022.0,1224.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1022.0" cy="1224.0" r="3.1" fill="#00695C"/>
+<polyline points="1022.0,1224.0 1022.0,1212.0 1038.0,1212.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1050.0" y1="1212.0" x2="1060.0" y2="1212.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1060.0" y="1207.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.5"/>
+<line x1="1088.0" y1="1212.0" x2="1098.0" y2="1212.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1074.0" y="1205.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R5 10к</text>
+<polyline points="1038.0,1212.0 1050.0,1212.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1098.0,1212.0 1132.0,1212.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1132.0" cy="1212.0" r="3.1" fill="#AD1457"/>
+<polyline points="1022.0,1224.0 1168.0,1224.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1168.0" y="1211.0" width="344.0" height="26.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="1178.0" y="1227.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">IN5</text>
+<text x="1216.0" y="1227.2" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start">К1.5 — Питание ESP32</text>
+<text x="1486.0" y="1227.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#475569" text-anchor="middle">LOW</text>
+<line x1="1562.0" y1="1239.0" x2="1564.0" y2="1239.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1537.6" y="1231.8" width="24.4" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1549.8" y="1241.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.5" fill="#E65100" text-anchor="middle" font-weight="bold">+5V</text>
+<polyline points="1564.0,1239.0 1604.0,1239.0 1604.0,1224.0 1608.0,1224.0" fill="none" stroke="#E65100" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1608.0" y1="1224.0" x2="1619.0" y2="1224.0" stroke="#E65100" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1645.0" y1="1224.0" x2="1656.0" y2="1224.0" stroke="#E65100" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1619.0" cy="1224.0" r="2.2" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<circle cx="1645.0" cy="1224.0" r="2.2" fill="#FFFFFF" stroke="#E65100" stroke-width="1.4"/>
+<line x1="1621.0" y1="1223.0" x2="1644.0" y2="1225.0" stroke="#E65100" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="1644.0" y1="1219.0" x2="1644.0" y2="1229.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1632.0" y="1212.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="middle" font-weight="bold">K1.5 NC</text>
+<polyline points="1656.0,1224.0 1712.0,1224.0" fill="none" stroke="#E65100" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1712.0" y1="1224.0" x2="1717.0" y2="1224.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1717.0" y="1216.8" width="143.1" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1788.6" y="1226.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.0" fill="#E65100" text-anchor="middle" font-weight="bold">+5V_ESP → A2:5V (+ R15 1к)</text>
+<text x="2012.0" y="1221.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">Питание ESP32-S3 (норм. ВКЛ)</text>
+<text x="2012.0" y="1234.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">Сброс по потере HB 10 с (пауза 1 с)</text>
+<line x1="856.0" y1="1253.0" x2="2302.0" y2="1253.0" stroke="#E2E8F0" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="862.0" y1="1282.0" x2="866.0" y2="1282.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866.0" y="1274.8" width="78.1" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="905.0" y="1284.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#B45309" text-anchor="middle" font-weight="bold">Q1:C (подд. 0)</text>
+<polyline points="972.0,1282.0 1168.0,1282.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1168.0" y="1269.0" width="344.0" height="26.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="1178.0" y="1285.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">IN6</text>
+<text x="1216.0" y="1285.2" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start">К1.6 — Блокировка V0</text>
+<text x="1486.0" y="1285.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#475569" text-anchor="middle">LOW</text>
+<polyline points="1592.0,1282.0 1608.0,1282.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1592.0,1282.0 1592.0,1298.0 1604.0,1298.0" fill="none" stroke="#E65100" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1604.0" y1="1298.0" x2="1606.0" y2="1298.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1606.0" y="1290.8" width="23.8" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1617.9" y="1300.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#E65100" text-anchor="middle" font-weight="bold">+5V</text>
+<circle cx="1592.0" cy="1282.0" r="3.1" fill="#B45309"/>
+<line x1="1608.0" y1="1282.0" x2="1619.0" y2="1282.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1645.0" y1="1282.0" x2="1656.0" y2="1282.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1619.0" cy="1282.0" r="2.2" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4"/>
+<circle cx="1645.0" cy="1282.0" r="2.2" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4"/>
+<line x1="1621.0" y1="1281.0" x2="1643.0" y2="1273.0" stroke="#B45309" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1632.0" y="1270.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="middle" font-weight="bold">K1.6 NO</text>
+<polyline points="1656.0,1282.0 1692.0,1282.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1692.0" y1="1282.0" x2="1697.0" y2="1282.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1697.0" y="1274.8" width="138.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="1766.0" y="1284.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.0" fill="#B45309" text-anchor="middle" font-weight="bold">Послед. с K1.3 (Клапан 0)</text>
+<text x="2012.0" y="1279.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#B45309" text-anchor="start" font-weight="bold">Аппаратная блокировка Клапана 0</text>
+<text x="2012.0" y="1292.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">Сухо → замкнут; вода/отказ → разрыв</text>
+<line x1="856.0" y1="1311.0" x2="2302.0" y2="1311.0" stroke="#E2E8F0" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="862.0" y1="1340.0" x2="866.0" y2="1340.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866.0" y="1332.8" width="78.1" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="905.0" y="1342.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#B45309" text-anchor="middle" font-weight="bold">Q2:C (подд. 1)</text>
+<polyline points="972.0,1340.0 1168.0,1340.0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1168.0" y="1327.0" width="344.0" height="26.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="1178.0" y="1343.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">IN7</text>
+<text x="1216.0" y="1343.2" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start">К1.7 — Блокировка V1</text>
+<text x="1486.0" y="1343.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#475569" text-anchor="middle">LOW</text>
+<polyline points="1574.0,1340.0 1608.0,1340.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1574.0,1340.0 1574.0,1356.0 1586.0,1356.0" fill="none" stroke="#E65100" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1586.0" y1="1356.0" x2="1588.0" y2="1356.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1588.0" y="1348.8" width="23.8" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1599.9" y="1358.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.2" fill="#E65100" text-anchor="middle" font-weight="bold">+5V</text>
+<circle cx="1574.0" cy="1340.0" r="3.1" fill="#B45309"/>
+<line x1="1608.0" y1="1340.0" x2="1619.0" y2="1340.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1645.0" y1="1340.0" x2="1656.0" y2="1340.0" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1619.0" cy="1340.0" r="2.2" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4"/>
+<circle cx="1645.0" cy="1340.0" r="2.2" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4"/>
+<line x1="1621.0" y1="1339.0" x2="1643.0" y2="1331.0" stroke="#B45309" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1632.0" y="1328.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="middle" font-weight="bold">K1.7 NO</text>
+<polyline points="1656.0,1340.0 1692.0,1340.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1692.0" y1="1340.0" x2="1697.0" y2="1340.0" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1697.0" y="1332.8" width="138.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<text x="1766.0" y="1342.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.0" fill="#B45309" text-anchor="middle" font-weight="bold">Послед. с K1.4 (Клапан 1)</text>
+<text x="2012.0" y="1337.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#B45309" text-anchor="start" font-weight="bold">Аппаратная блокировка Клапана 1</text>
+<text x="2012.0" y="1350.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">Сухо → замкнут; вода/отказ → разрыв</text>
+<line x1="856.0" y1="1369.0" x2="2302.0" y2="1369.0" stroke="#E2E8F0" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="862.0" y1="1398.0" x2="866.0" y2="1398.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="866.0" y="1390.8" width="83.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="907.5" y="1400.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.6" fill="#00695C" text-anchor="middle" font-weight="bold">OUT_AUX1 (GP17)</text>
+<polyline points="982.0,1398.0 1022.0,1398.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1022.0" cy="1398.0" r="3.1" fill="#00695C"/>
+<polyline points="1022.0,1398.0 1022.0,1386.0 1038.0,1386.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1050.0" y1="1386.0" x2="1060.0" y2="1386.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1060.0" y="1381.5" width="28.0" height="9.0" rx="0" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.5"/>
+<line x1="1088.0" y1="1386.0" x2="1098.0" y2="1386.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1074.0" y="1379.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#0F172A" text-anchor="middle" font-weight="bold">R6 10к</text>
+<polyline points="1038.0,1386.0 1050.0,1386.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1098.0,1386.0 1132.0,1386.0" fill="none" stroke="#AD1457" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1132.0" cy="1386.0" r="3.1" fill="#AD1457"/>
+<polyline points="1022.0,1398.0 1168.0,1398.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1168.0" y="1385.0" width="344.0" height="26.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="1178.0" y="1401.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">IN8</text>
+<text x="1216.0" y="1401.2" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#0F172A" text-anchor="start">К1.8 — AUX1 (резерв)</text>
+<text x="1486.0" y="1401.2" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.8" fill="#475569" text-anchor="middle">LOW</text>
+<line x1="1581.0" y1="1398.0" x2="1584.0" y2="1398.0" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1543.0" y="1390.8" width="38.0" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.1"/>
+<text x="1562.0" y="1400.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.3" fill="#E65100" text-anchor="middle" font-weight="bold">Внеш.+</text>
+<polyline points="1584.0,1398.0 1608.0,1398.0" fill="none" stroke="#E65100" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1608.0" y1="1398.0" x2="1619.0" y2="1398.0" stroke="#00695C" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1645.0" y1="1398.0" x2="1656.0" y2="1398.0" stroke="#00695C" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="1619.0" cy="1398.0" r="2.2" fill="#FFFFFF" stroke="#00695C" stroke-width="1.4"/>
+<circle cx="1645.0" cy="1398.0" r="2.2" fill="#FFFFFF" stroke="#00695C" stroke-width="1.4"/>
+<line x1="1621.0" y1="1397.0" x2="1643.0" y2="1389.0" stroke="#00695C" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1632.0" y="1386.5" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="7.7" fill="#0F172A" text-anchor="middle" font-weight="bold">K1.8 NO</text>
+<polyline points="1656.0,1398.0 1692.0,1398.0" fill="none" stroke="#00695C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1692.0" y1="1398.0" x2="1697.0" y2="1398.0" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1697.0" y="1390.8" width="122.6" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.1"/>
+<text x="1758.3" y="1400.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="8.0" fill="#00695C" text-anchor="middle" font-weight="bold">XT:AUX1 (нагрузка TBD)</text>
+<text x="2012.0" y="1395.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.8" fill="#0F172A" text-anchor="start" font-weight="bold">Резервный канал AUX1</text>
+<text x="2012.0" y="1408.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.0" fill="#475569" text-anchor="start">Таймаут ПО 30 мин (КД §12.2 R7)</text>
+<polyline points="1132.0,976.0 1132.0,1386.0" fill="none" stroke="#AD1457" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1132.0" y1="974.0" x2="1135.0" y2="974.0" stroke="#AD1457" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="1135.0" y="966.8" width="28.9" height="14.5" rx="2.5" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.1"/>
+<text x="1149.5" y="976.7" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="7.4" fill="#AD1457" text-anchor="middle" font-weight="bold">+3V3</text>
+<rect x="850.0" y="1438.0" width="886.0" height="130.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="864.0" y="1458.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.2" fill="#1E293B" text-anchor="start" font-weight="bold">ЛЕГЕНДА ЦЕПЕЙ И ОСНОВНЫЕ УКАЗАНИЯ</text>
+<line x1="864.0" y1="1477.0" x2="890.0" y2="1477.0" stroke="#C62828" stroke-width="2.6" stroke-linecap="round"/>
+<text x="898.0" y="1480.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start">Шина +12 В (9.0…12.6 В, АКБ 3S)</text>
+<line x1="864.0" y1="1497.0" x2="890.0" y2="1497.0" stroke="#E65100" stroke-width="2.6" stroke-linecap="round"/>
+<text x="898.0" y="1500.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start">Шина +5 В (G3 LM2596S: K1 JD-VCC, M2, A2, V0/V1)</text>
+<line x1="864.0" y1="1517.0" x2="890.0" y2="1517.0" stroke="#AD1457" stroke-width="2.6" stroke-linecap="round"/>
+<text x="898.0" y="1520.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start">Шина +3.3 В (G4 LM2596S: A1, K1 VCC, U1–U6, B1–B4)</text>
+<line x1="864.0" y1="1537.0" x2="890.0" y2="1537.0" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round"/>
+<text x="898.0" y="1540.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start">Общий провод GND (звезда питания у G2/G3/G4)</text>
+<line x1="1304.0" y1="1477.0" x2="1330.0" y2="1477.0" stroke="#2E7D32" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1338.0" y="1480.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start">Внутренняя I2C0 (GP8/9, 400 кГц, ≤ 10 см)</text>
+<line x1="1304.0" y1="1497.0" x2="1330.0" y2="1497.0" stroke="#6A1B9A" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1338.0" y="1500.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start">Выносная I2C1 (GP26/27, 100 кГц, шлейф до 2 м)</text>
+<line x1="1304.0" y1="1517.0" x2="1330.0" y2="1517.0" stroke="#0277BD" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1338.0" y="1520.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start">Аналоговые цепи (AO, VBAT_SENSE, SENS_PWR)</text>
+<line x1="1304.0" y1="1537.0" x2="1330.0" y2="1537.0" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1338.0" y="1540.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#0F172A" text-anchor="start">Аппаратная блокировка поддона (DO→Q1/Q2→K1.6/7)</text>
+<rect x="1750.0" y="1438.0" width="558.0" height="130.0" rx="0" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.0"/>
+<line x1="1750.0" y1="1476.0" x2="2308.0" y2="1476.0" stroke="#1E293B" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="1750.0" y1="1522.0" x2="2308.0" y2="1522.0" stroke="#1E293B" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="2120.0" y1="1438.0" x2="2120.0" y2="1476.0" stroke="#1E293B" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="1935.0" y1="1522.0" x2="1935.0" y2="1568.0" stroke="#1E293B" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="2120.0" y1="1522.0" x2="2120.0" y2="1568.0" stroke="#1E293B" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1760.0" y="1462.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="10.0" fill="#1E293B" text-anchor="start" font-weight="bold">Система автоматического полива "Roza" (2 канала)</text>
+<text x="2132.0" y="1462.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.8" fill="#2E7D32" text-anchor="start" font-weight="bold">Прошивка v. 1.1</text>
+<text x="1760.0" y="1495.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.2" fill="#0F172A" text-anchor="start" font-weight="bold">Схема электрических соединений комбинированная (Э3/Э4)</text>
+<text x="1760.0" y="1513.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.4" fill="#2E7D32" text-anchor="start" font-weight="bold">КД "Система "Roza" изм.1 от 01.01.2027</text>
+<text x="1760.0" y="1548.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.0" fill="#475569" text-anchor="start">Дата: 01.01.2027</text>
+<text x="1946.0" y="1548.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.0" fill="#0F172A" text-anchor="start" font-weight="bold">RP2040 + ESP32-S3</text>
+<text x="2132.0" y="1548.0" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="9.0" fill="#475569" text-anchor="start">Лист 1 · Формат A3</text>
+</svg>
